@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRUSTLENS Demo - Suspicious Website</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0e17; color: #e6edf3; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .container { max-width: 600px; padding: 40px; text-align: center; }
+    .badge { display: inline-block; padding: 8px 24px; border-radius: 20px; background: rgba(255,184,0,0.1); border: 1px solid rgba(255,184,0,0.3); color: #ffb800; font-size: 12px; font-weight: 600; letter-spacing: 2px; margin-bottom: 24px; }
+    h1 { font-size: 32px; margin-bottom: 12px; color: #ffb800; }
+    p { color: #8b949e; line-height: 1.6; margin-bottom: 20px; }
+    .info { background: #111820; border: 1px solid #1e2d3d; border-radius: 10px; padding: 20px; text-align: left; }
+    .info h3 { font-size: 11px; letter-spacing: 2px; color: #484f58; margin-bottom: 12px; }
+    .info ul { list-style: none; }
+    .info li { padding: 6px 0; color: #8b949e; font-size: 14px; }
+    .info li::before { content: '\26A0 '; color: #ffb800; font-weight: 700; }
+    .form-demo { background: #111820; border: 1px solid #1e2d3d; border-radius: 10px; padding: 20px; margin-top: 20px; text-align: left; }
+    .form-demo h3 { font-size: 11px; letter-spacing: 2px; color: #484f58; margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; color: #8b949e; margin-bottom: 4px; }
+    .form-group input { width: 100%; padding: 8px 12px; background: #0a0e17; border: 1px solid #1e2d3d; border-radius: 6px; color: #e6edf3; font-size: 13px; }
+    .form-group input:focus { outline: none; border-color: #ffb800; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">DEMO 2</div>
+    <h1>Suspicious Website</h1>
+    <p>This page demonstrates a moderately suspicious website. It has multiple subdomains and requests sensitive information through a form.</p>
+    <div class="info">
+      <h3>TRUSTLENS SHOULD DETECT</h3>
+      <ul>
+        <li>Multiple subdomains in URL</li>
+        <li>Password input field present</li>
+        <li>Email input field present</li>
+        <li>Login form detected</li>
+        <li>Moderate risk score (40-60)</li>
+      </ul>
+    </div>
+    <div class="form-demo">
+      <h3>DEMO FORM (for detection testing)</h3>
+      <form>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Enter password">
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

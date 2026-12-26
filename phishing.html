@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Account - Sign In</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0e17; color: #e6edf3; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .container { max-width: 600px; padding: 40px; text-align: center; }
+    .warning-badge { display: inline-block; padding: 8px 24px; border-radius: 20px; background: rgba(255,59,92,0.1); border: 1px solid rgba(255,59,92,0.3); color: #ff3b5c; font-size: 12px; font-weight: 600; letter-spacing: 2px; margin-bottom: 24px; }
+    h1 { font-size: 32px; margin-bottom: 12px; color: #ff3b5c; }
+    .demo-label { font-size: 14px; color: #ff3b5c; font-weight: 600; margin-bottom: 8px; }
+    p { color: #8b949e; line-height: 1.6; margin-bottom: 20px; }
+    .info { background: #111820; border: 1px solid #1e2d3d; border-radius: 10px; padding: 20px; text-align: left; }
+    .info h3 { font-size: 11px; letter-spacing: 2px; color: #484f58; margin-bottom: 12px; }
+    .info ul { list-style: none; }
+    .info li { padding: 6px 0; color: #8b949e; font-size: 14px; }
+    .info li::before { content: '\2717 '; color: #ff3b5c; font-weight: 700; }
+    .phish-demo { background: #111820; border: 1px solid rgba(255,59,92,0.3); border-radius: 10px; padding: 20px; margin-top: 20px; text-align: left; }
+    .phish-demo h3 { font-size: 11px; letter-spacing: 2px; color: #ff3b5c; margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; color: #8b949e; margin-bottom: 4px; }
+    .form-group input { width: 100%; padding: 8px 12px; background: #0a0e17; border: 1px solid #1e2d3d; border-radius: 6px; color: #e6edf3; font-size: 13px; }
+    .form-group input:focus { outline: none; border-color: #ff3b5c; }
+    .phish-note { background: rgba(255,59,92,0.08); border: 1px solid rgba(255,59,92,0.2); border-radius: 6px; padding: 12px; margin-top: 16px; font-size: 12px; color: #ff3b5c; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="demo-label">CONTROLLED DEMONSTRATION</div>
+    <div class="warning-badge">DEMO 3 - PHISHING SIMULATION</div>
+    <h1>Phishing Simulation</h1>
+    <p>This page simulates a phishing attack. The title says "Google Account - Sign In" but the domain does not belong to Google. This demonstrates TRUSTLENS brand impersonation detection.</p>
+    <div class="info">
+      <h3>TRUSTLENS SHOULD DETECT</h3>
+      <ul>
+        <li>Brand impersonation (Google)</li>
+        <li>Password input field present</li>
+        <li>Email input field present</li>
+        <li>Login form detected</li>
+        <li>Critical risk score (0-30)</li>
+      </ul>
+    </div>
+    <div class="phish-demo">
+      <h3>DEMO PHISHING FORM</h3>
+      <form>
+        <div class="form-group">
+          <label>Email or phone</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password">
+        </div>
+      </form>
+      <div class="phish-note">
+        This is a controlled demonstration page for testing TRUSTLENS brand impersonation detection. No data is collected or transmitted. The page title references Google but this is NOT a Google website.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

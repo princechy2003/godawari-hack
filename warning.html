@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'self'; style-src 'self'">
+  <title>TRUSTLENS Security Alert</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0e17; color: #e6edf3; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .card { max-width: 480px; width: 90%; background: #111820; border: 1px solid #ff3b5c; border-radius: 16px; padding: 40px; text-align: center; }
+    .icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,59,92,0.1); border: 2px solid #ff3b5c; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px; color: #ff3b5c; }
+    h1 { color: #ff3b5c; font-size: 22px; margin-bottom: 8px; }
+    p { color: #8b949e; font-size: 14px; margin-bottom: 16px; line-height: 1.5; }
+    .details { background: #0a0e17; border: 1px solid #1e2d3d; border-radius: 8px; padding: 16px; margin-bottom: 16px; text-align: left; }
+    .score { color: #ffb800; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .reason { color: #8b949e; font-size: 11px; margin: 2px 0; }
+    .btn-group { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
+    .btn-danger { padding: 10px 24px; background: #ff3b5c; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-danger:hover { background: #e0304f; }
+    .btn-secondary { padding: 10px 24px; background: transparent; color: #8b949e; border: 1px solid #1e2d3d; border-radius: 8px; font-size: 13px; cursor: pointer; }
+    .btn-secondary:hover { background: #1a2233; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">!</div>
+    <h1>TRUSTLENS SECURITY ALERT</h1>
+    <p>This website has been flagged as high risk.</p>
+    <div class="details" id="details"></div>
+    <p>Do not enter passwords, payment information, or personal data on this site.</p>
+    <div class="btn-group">
+      <button class="btn-danger" id="btn-back">Go Back</button>
+      <button class="btn-secondary" id="btn-continue">Continue Anyway</button>
+    </div>
+  </div>
+  <script src="warning.js"></script>
+</body>
+</html>
