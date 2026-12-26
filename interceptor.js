@@ -1,297 +1,370 @@
-(() => {
-  // ===== PRE-SUBMIT FORM INTERCEPTOR =====
-  // Unique feature: Intercepts form submissions and shows user exactly
-  // where their data will be sent BEFORE it leaves the browser.
+// SHIVAX before-you-type protection and submit-time review (second layer).
+// - Uses event delegation only (focusin + submit), so it also covers forms added later.
+// - Reads field metadata only. It never reads input values.
+// - Approval tokens are single-use and bound to the exact destination and field set.
+// - Unsupported submission paths are documented in docs/LIMITATIONS.md
+//   (fetch/XHR, sendBeacon, WebSocket, form.submit(), shadow DOM forms, iframes).
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (typeof chrome === 'undefined' || !chrome.runtime) return;
+  if (typeof SHIVAXInterventionUI === 'undefined' || typeof SHIVAXIntentRules === 'undefined') return;
 
-  var INTERCEPT_ENABLED = true;
-  var interceptedCount = 0;
-  var approved = new WeakSet();
-
-  chrome.storage.local.get({ interceptEnabled: true }, function(r) { INTERCEPT_ENABLED = r.interceptEnabled; });
-  chrome.storage.onChanged.addListener(function(c) { if (c.interceptEnabled) INTERCEPT_ENABLED = c.interceptEnabled.newValue; });
-
-  function getDataTypes(form) {
-    var types = [];
-    var inputs = form.querySelectorAll('input, textarea, select');
-    inputs.forEach(function(input) {
-      var type = (input.type || '').toLowerCase();
-      // split camelCase, snake_case and kebab-case into whole words
-      var name = (input.name || '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
-      var has = function(w) { return TrustLensUtils.hasWord(name, w); };
-      var autocomplete = (input.autocomplete || '').toLowerCase();
-      var placeholder = (input.placeholder || '').toLowerCase();
-
-      if (type === 'password') types.push({ type: 'password', label: 'Password', risk: 'critical' });
-      else if (type === 'email' || name.indexOf('email') !== -1 || autocomplete.indexOf('email') !== -1) types.push({ type: 'email', label: 'Email', risk: 'high' });
-      else if (type === 'tel' || name.indexOf('phone') !== -1 || name.indexOf('mobile') !== -1) types.push({ type: 'phone', label: 'Phone Number', risk: 'high' });
-      else if (['card', 'credit', 'cc-number', 'cc-exp', 'cc-csc', 'cvv', 'expiry'].some(function(k) { return name.indexOf(k) !== -1 || autocomplete.indexOf(k) !== -1; })) types.push({ type: 'payment', label: 'Payment Info', risk: 'critical' });
-      else if (has('ssn') || has('social security') || has('social-security') || has('sin')) types.push({ type: 'ssn', label: 'SSN / National ID', risk: 'critical' });
-      else if (has('address') || has('street') || has('city') || has('zip')) types.push({ type: 'address', label: 'Address', risk: 'medium' });
-      else if (name.indexOf('name') !== -1 || name.indexOf('first') !== -1 || name.indexOf('last') !== -1) types.push({ type: 'name', label: 'Name', risk: 'low' });
-      else if (type === 'text' || type === 'number') types.push({ type: 'text', label: 'Text Input', risk: 'low' });
-    });
-    return types;
+  const runtime = (typeof globalThis !== 'undefined' ? globalThis : window).SHIVAXRuntime = (typeof globalThis !== 'undefined' ? globalThis : window).SHIVAXRuntime || {};
+  if (!runtime.settings) {
+    runtime.settings = {
+      autoProtect: true, showAlerts: true, intentFirewallEnabled: true, beforeTypeProtection: true,
+      submitReviewEnabled: true, language: 'en', voiceMuted: false, voiceMode: 'warning-only', voiceSiteSummary: false
+    };
   }
 
-  function getDestinationInfo(form, submitter) {
-    var attr = function(n) { return (submitter && submitter.getAttribute('form' + n)) || form.getAttribute(n); };
-    var action = attr('action') || window.location.href;
-    var method = (attr('method') || 'GET').toUpperCase();
-    var target = form.target || '_self';
+  let lockedField = null;
+  const reviewedFields = new WeakSet();
+  const approvals = new Map(); // form -> { destinationKey, fieldsKey, expiresAt }
+  let modalOpen = false;
+  let lastFocusInAt = 0;
 
+  function loadSettings() {
     try {
-      var destUrl = new URL(action, window.location.href);
-      var sameDomain = TrustLensUtils.getRootDomain(destUrl.hostname) === TrustLensUtils.getRootDomain(window.location.hostname);
-      var isHTTPS = destUrl.protocol === 'https:';
-      var isExternal = !sameDomain;
-
-      return {
-        url: destUrl.href,
-        hostname: destUrl.hostname,
-        pathname: destUrl.pathname,
-        method: method,
-        isHTTPS: isHTTPS,
-        sameDomain: sameDomain,
-        isExternal: isExternal,
-        target: target,
-        protocol: destUrl.protocol
-      };
-    } catch (e) {
-      return { url: action, method: method, sameDomain: true, isHTTPS: false, isExternal: false, error: true };
-    }
-  }
-
-  function assessFormRisk(destInfo, dataTypes) {
-    var riskScore = 0;
-    var reasons = [];
-
-    // External destination is risky
-    if (destInfo.isExternal) {
-      riskScore += 40;
-      reasons.push('Data sent to external domain: ' + destInfo.hostname);
-    }
-
-    // Not HTTPS
-    if (!destInfo.isHTTPS) {
-      riskScore += 30;
-      reasons.push('Destination not using HTTPS (data sent unencrypted)');
-    }
-
-    // Sensitive data types
-    var hasPassword = dataTypes.some(function(t) { return t.type === 'password'; });
-    var hasPayment = dataTypes.some(function(t) { return t.type === 'payment'; });
-    var hasSSN = dataTypes.some(function(t) { return t.type === 'ssn'; });
-    var hasEmail = dataTypes.some(function(t) { return t.type === 'email'; });
-
-    if (hasPassword) { riskScore += 20; reasons.push('Password field included'); }
-    if (hasPayment) { riskScore += 25; reasons.push('Payment information included'); }
-    if (hasSSN) { riskScore += 30; reasons.push('National ID / SSN included'); }
-
-    // Password to external domain = very risky
-    if (hasPassword && destInfo.isExternal) {
-      riskScore += 20;
-      reasons.push('CRITICAL: Password being sent to external domain');
-    }
-
-    // Password over HTTP = extremely risky
-    if (hasPassword && !destInfo.isHTTPS) {
-      riskScore += 25;
-      reasons.push('CRITICAL: Password sent over unencrypted connection');
-    }
-
-    // Method check
-    if (destInfo.method === 'GET') {
-      riskScore += 10;
-      reasons.push('Form uses GET (data visible in URL)');
-    }
-
-    var level;
-    if (riskScore >= 60) level = 'critical';
-    else if (riskScore >= 35) level = 'high';
-    else if (riskScore >= 15) level = 'moderate';
-    else level = 'low';
-
-    return { score: riskScore, level: level, reasons: reasons };
-  }
-
-  function createInterceptModal(form, destInfo, dataTypes, risk, submitter) {
-    // Remove existing modal
-    var existing = document.getElementById('trustlens-intercept');
-    if (existing) existing.remove();
-
-    var modal = document.createElement('div');
-    modal.id = 'trustlens-intercept';
-
-    var riskColors = { low: '#00ff88', moderate: '#ffb800', high: '#ff6b35', critical: '#ff3b5c' };
-    var riskLabels = { low: 'LOW RISK', moderate: 'MODERATE RISK', high: 'HIGH RISK', critical: 'CRITICAL RISK' };
-    var riskColor = riskColors[risk.level];
-    var riskLabel = riskLabels[risk.level];
-
-    var html = '';
-    html += '<div class="tl-modal-overlay">';
-    html += '<div class="tl-modal">';
-    html += '<div class="tl-modal-header">';
-    html += '<div class="tl-modal-icon" style="color:' + riskColor + '">&#x1f512;</div>';
-    html += '<h2 class="tl-modal-title">TRUSTLENS Form Interceptor</h2>';
-    html += '<p class="tl-modal-subtitle">A form submission was intercepted</p>';
-    html += '</div>';
-
-    // Destination info
-    html += '<div class="tl-modal-section">';
-    html += '<div class="tl-modal-label">DESTINATION</div>';
-    html += '<div class="tl-modal-card">';
-    html += '<div class="tl-modal-row"><span class="tl-modal-key">URL</span><span class="tl-modal-value tl-url">' + escapeHtml(destInfo.url) + '</span></div>';
-    html += '<div class="tl-modal-row"><span class="tl-modal-key">Domain</span><span class="tl-modal-value">' + escapeHtml(destInfo.hostname) + '</span></div>';
-    html += '<div class="tl-modal-row"><span class="tl-modal-key">Method</span><span class="tl-modal-value">' + destInfo.method + '</span></div>';
-    html += '<div class="tl-modal-row"><span class="tl-modal-key">Encrypted</span><span class="tl-modal-value" style="color:' + (destInfo.isHTTPS ? '#00ff88' : '#ff3b5c') + '">' + (destInfo.isHTTPS ? 'Yes (HTTPS)' : 'No (HTTP)') + '</span></div>';
-    html += '<div class="tl-modal-row"><span class="tl-modal-key">Same Domain</span><span class="tl-modal-value" style="color:' + (destInfo.sameDomain ? '#00ff88' : '#ff3b5c') + '">' + (destInfo.sameDomain ? 'Yes' : 'NO - External') + '</span></div>';
-    html += '</div></div>';
-
-    // Data types being sent
-    html += '<div class="tl-modal-section">';
-    html += '<div class="tl-modal-label">DATA BEING SENT (' + dataTypes.length + ' fields)</div>';
-    html += '<div class="tl-modal-data-list">';
-    dataTypes.forEach(function(dt) {
-      var dtColor = dt.risk === 'critical' ? '#ff3b5c' : dt.risk === 'high' ? '#ff6b35' : dt.risk === 'medium' ? '#ffb800' : '#8b949e';
-      html += '<div class="tl-modal-data-item">';
-      html += '<span class="tl-modal-data-dot" style="background:' + dtColor + '"></span>';
-      html += '<span class="tl-modal-data-label">' + escapeHtml(dt.label) + '</span>';
-      html += '</div>';
-    });
-    html += '</div></div>';
-
-    // Risk assessment
-    html += '<div class="tl-modal-section">';
-    html += '<div class="tl-modal-label">RISK ASSESSMENT</div>';
-    html += '<div class="tl-modal-risk" style="border-color:' + riskColor + '">';
-    html += '<div class="tl-modal-risk-score" style="color:' + riskColor + '">' + riskLabel + '</div>';
-    if (risk.reasons.length > 0) {
-      html += '<div class="tl-modal-reasons">';
-      risk.reasons.forEach(function(r) {
-        html += '<div class="tl-modal-reason">' + escapeHtml(r) + '</div>';
+      chrome.storage.local.get({
+        intentFirewallEnabled: true,
+        beforeTypeProtection: true,
+        submitReviewEnabled: true,
+        language: 'en',
+        voiceMuted: false,
+        voiceMode: 'warning-only',
+        voiceSiteSummary: false
+      }, function (r) {
+        Object.assign(runtime.settings, r);
       });
-      html += '</div>';
+    } catch (e) {}
+  }
+  loadSettings();
+  chrome.storage.onChanged.addListener(function (changes) {
+    Object.keys(runtime.settings).forEach(function (k) {
+      if (changes[k]) runtime.settings[k] = changes[k].newValue;
+    });
+  });
+
+  function getActiveAnalysis(selection) {
+    selection = selection || {};
+    const context = SHIVAXContextAnalyzer.collectContext({ doc: document, loc: window.location });
+    const analysis = SHIVAXIntentEngine.analyzeContext(context, {
+      userIntentId: selection.intentId || null,
+      otpPurposeId: selection.otpPurposeId || null,
+      includeDemoBrands: false
+    });
+    runtime.lastContext = context;
+    runtime.lastAnalysis = analysis;
+    runtime.lastRisk = analysis.risk;
+    runtime.lastScanAt = Date.now();
+    return analysis;
+  }
+
+  function saveHistory(entry) {
+    if (!runtime.settings.historyEnabled) return;
+    try {
+      chrome.runtime.sendMessage({ type: 'SAVE_HISTORY', data: entry }, function () { void chrome.runtime.lastError; });
+    } catch (e) {}
+  }
+
+  function hasExternalRecipient(analysis) {
+    return !!(analysis && analysis.destination && analysis.destination.declaredRecipient && analysis.destination.declaredRecipient.isExternal);
+  }
+
+  function hasBrandMismatch(analysis) {
+    return !!(analysis && analysis.pageAnalysis && analysis.pageAnalysis.brandMismatch);
+  }
+
+  function nonLoginOfferIntent(analysis) {
+    const id = analysis && analysis.intentAnalysis && analysis.intentAnalysis.intent && analysis.intentAnalysis.intent.expectedId;
+    return ['claim_cashback', 'claim_prize', 'receive_money', 'request_refund'].indexOf(id) !== -1;
+  }
+
+  function shouldInterveneOnFocus(analysis, category) {
+    const risk = analysis.risk;
+    const ia = analysis.intentAnalysis;
+    if (risk.level === 'high' || risk.level === 'critical') return true;
+    if (risk.score >= 30) return true;
+    if (hasBrandMismatch(analysis) && risk.score >= 20) return true;
+    if (ia.manipulation.score >= 10 && (hasExternalRecipient(analysis) || risk.score >= 15)) return true;
+    if (category === 'otp' && ia.asksForOtp && (ia.manipulation.score >= 6 || hasExternalRecipient(analysis) || hasBrandMismatch(analysis) || nonLoginOfferIntent(analysis))) return true;
+    if (ia.authorization && ia.authorization.serious) return true;
+    return false;
+  }
+
+  function shouldInterveneOnSubmit(analysis, dest, fieldCategories) {
+    const risk = analysis.risk;
+    const ia = analysis.intentAnalysis;
+    const sensitive = fieldCategories.some(function (c) {
+      const meta = SHIVAXIntentRules.getSensitive(c);
+      return meta && meta.beforeTyping;
+    });
+    if (!sensitive && !dest.isExternal) return false;
+    if (risk.level === 'high' || risk.level === 'critical') return true;
+    if (risk.score >= 30) return true;
+    if (ia.authorization && ia.authorization.serious) return true;
+    if (ia.manipulation.combined && ia.manipulation.score >= 10) return true;
+    if (dest.isExternal && sensitive) return true;
+    if (hasBrandMismatch(analysis) && sensitive) return true;
+    return false;
+  }
+
+  function describeSensitiveField(el) {
+    if (!el || !el.getAttribute) return null;
+    const meta = SHIVAXContextAnalyzer.describeField(el, document);
+    if (!meta) return null;
+    const category = SHIVAXContextAnalyzer.classifyField(meta);
+    if (!category) return null;
+    const cat = SHIVAXIntentRules.getSensitive(category);
+    if (!cat || !cat.beforeTyping) return null;
+    return { category: category, label: cat.label };
+  }
+
+  function lockField(el) {
+    lockedField = el;
+  }
+
+  function unlockField(clear) {
+    const el = lockedField;
+    lockedField = null;
+    if (!el) return;
+    if (clear) {
+      try { el.value = ''; } catch (e) {}
     }
-    html += '</div></div>';
+    try { el.readOnly = false; } catch (e) {}
+  }
 
-    // Action buttons
-    html += '<div class="tl-modal-actions">';
-    html += '<button class="tl-modal-btn tl-btn-cancel" id="tl-cancel-submit">Cancel</button>';
-    html += '<button class="tl-modal-btn tl-btn-approve" id="tl-approve-submit">Approve & Submit</button>';
-    html += '</div>';
+  function blockLockedInput(e) {
+    if (!lockedField) return;
+    if (e.target === lockedField) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }
+  document.addEventListener('beforeinput', blockLockedInput, true);
+  document.addEventListener('keydown', function (e) {
+    if (lockedField && e.target === lockedField && e.key !== 'Tab' && e.key !== 'Escape' && e.key !== 'Shift') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+  document.addEventListener('paste', function (e) {
+    if (lockedField && e.target === lockedField) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener('drop', function (e) {
+    if (lockedField && e.target === lockedField) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
 
-    html += '</div></div>';
+  // ---- Before-you-type protection ----
+  document.addEventListener('focusin', function (e) {
+    const settings = runtime.settings;
+    if (!settings.beforeTypeProtection || !settings.intentFirewallEnabled) return;
+    const el = e.target;
+    if (!el || !el.tagName || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
+    if (modalOpen || lockedField) return;
+    if (reviewedFields.has(el)) return;
+    const field = describeSensitiveField(el);
+    if (!field) return;
 
-    modal.innerHTML = html;
-    document.body.appendChild(modal);
+    let analysis;
+    try { analysis = getActiveAnalysis(); } catch (err) { return; }
+    if (!shouldInterveneOnFocus(analysis, field.category)) return;
 
-    // Add styles
-    var style = document.createElement('style');
-    style.textContent = getModalStyles();
-    document.head.appendChild(style);
-
-    // Event handlers
-    document.getElementById('tl-cancel-submit').addEventListener('click', function() {
-      modal.remove();
-      style.remove();
-    });
-
-    document.getElementById('tl-approve-submit').addEventListener('click', function() {
-      modal.remove();
-      style.remove();
-      // requestSubmit runs the site's own submit handlers and validation
-      approved.add(form);
-      HTMLFormElement.prototype.requestSubmit.call(form, submitter && submitter.isConnected ? submitter : undefined);
-    });
-
-    // Close on overlay click
-    modal.querySelector('.tl-modal-overlay').addEventListener('click', function(e) {
-      if (e.target === this) {
-        modal.remove();
-        style.remove();
+    modalOpen = true;
+    lockField(el);
+    lastFocusInAt = Date.now();
+    const mode = 'type';
+    SHIVAXInterventionUI.open({
+      mode: mode,
+      analysis: analysis,
+      risk: analysis.risk,
+      destination: analysis.destination,
+      lang: settings.language,
+      fieldLabel: field.label,
+      recompute: function (sel) {
+        const updated = getActiveAnalysis(sel);
+        return { analysis: updated, risk: updated.risk, destination: updated.destination };
+      },
+      callbacks: {
+        onStateChange: function (updatedAnalysis) {
+          runtime.lastAnalysis = updatedAnalysis;
+          runtime.lastRisk = updatedAnalysis.risk;
+        },
+        onCancel: function () {
+          modalOpen = false;
+          unlockField(true);
+          try { el.blur(); } catch (e) {}
+          if (typeof SHIVAXInterventionUI !== 'undefined') SHIVAXInterventionUI.hidePageWarning();
+        },
+        onApprove: function () {
+          modalOpen = false;
+          reviewedFields.add(el);
+          unlockField(false);
+          try { el.focus(); } catch (e) {}
+          saveHistory({
+            domain: location.hostname,
+            score: runtime.lastRisk ? runtime.lastRisk.score : 0,
+            level: runtime.lastRisk ? runtime.lastRisk.level : 'low',
+            intentId: (runtime.lastAnalysis && runtime.lastAnalysis.intentAnalysis.intent.expectedId) || 'uncertain',
+            kind: 'scan'
+          });
+        },
+        onClose: function () {
+          if (lockedField === el) {
+            modalOpen = false;
+            unlockField(true);
+          }
+        }
       }
     });
+  }, true);
+
+  // ---- Destination and field-set fingerprints ----
+  function getDestinationInfo(form, submitter) {
+    const attr = function (n) {
+      return (submitter && submitter.getAttribute && submitter.getAttribute('form' + n)) || form.getAttribute(n);
+    };
+    const action = attr('action') || window.location.href;
+    const method = String(attr('method') || 'GET').toUpperCase();
+    try {
+      const destUrl = new URL(action, window.location.href);
+      const sameSite = SHIVAXUtils.getRootDomain(destUrl.hostname) === SHIVAXUtils.getRootDomain(window.location.hostname);
+      return {
+        url: destUrl.href,
+        sanitized: SHIVAXDestination.sanitizeUrl(destUrl.href),
+        hostname: destUrl.hostname,
+        pathname: destUrl.pathname,
+        protocol: destUrl.protocol,
+        method: method,
+        isHTTPS: destUrl.protocol === 'https:',
+        sameSite: sameSite,
+        isExternal: !sameSite,
+        target: form.getAttribute('target') || ''
+      };
+    } catch (e) {
+      return { url: '', sanitized: '', hostname: '', pathname: '', protocol: '', method: method, isHTTPS: false, sameSite: true, isExternal: false, target: '', invalid: true };
+    }
   }
 
-  function escapeHtml(text) {
-    var div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+  function getSensitiveFieldCategories(form) {
+    const cats = [];
+    if (!form || !form.querySelectorAll) return cats;
+    form.querySelectorAll('input, textarea, select').forEach(function (el) {
+      const meta = SHIVAXContextAnalyzer.describeField(el, document);
+      if (!meta) return;
+      const category = SHIVAXContextAnalyzer.classifyField(meta);
+      if (category) cats.push(category);
+    });
+    return SHIVAXUtils.uniq(cats);
   }
 
-  function getModalStyles() {
-    return '' +
-      '#trustlens-intercept { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2147483647; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }' +
-      '.tl-modal-overlay { position: absolute; inset: 0; background: rgba(10,14,23,0.95); display: flex; align-items: center; justify-content: center; padding: 20px; }' +
-      '.tl-modal { background: #111820; border: 1px solid #1e2d3d; border-radius: 16px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 0 80px rgba(0,0,0,0.5); }' +
-      '.tl-modal-header { padding: 28px 28px 20px; text-align: center; border-bottom: 1px solid #1e2d3d; }' +
-      '.tl-modal-icon { font-size: 40px; margin-bottom: 12px; }' +
-      '.tl-modal-title { color: #e6edf3; font-size: 18px; font-weight: 700; margin: 0 0 4px; }' +
-      '.tl-modal-subtitle { color: #8b949e; font-size: 12px; margin: 0; }' +
-      '.tl-modal-section { padding: 16px 28px; }' +
-      '.tl-modal-label { font-size: 9px; letter-spacing: 2px; color: #484f58; font-weight: 600; margin-bottom: 10px; }' +
-      '.tl-modal-card { background: #0a0e17; border: 1px solid #1e2d3d; border-radius: 8px; padding: 12px; }' +
-      '.tl-modal-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #1e2d3d20; }' +
-      '.tl-modal-row:last-child { border-bottom: none; }' +
-      '.tl-modal-key { color: #8b949e; font-size: 12px; }' +
-      '.tl-modal-value { color: #e6edf3; font-size: 12px; font-weight: 500; text-align: right; max-width: 60%; word-break: break-all; }' +
-      '.tl-url { font-size: 10px; color: #00d4ff; }' +
-      '.tl-modal-data-list { display: flex; flex-wrap: wrap; gap: 6px; }' +
-      '.tl-modal-data-item { display: flex; align-items: center; gap: 6px; background: #0a0e17; border: 1px solid #1e2d3d; border-radius: 6px; padding: 6px 10px; }' +
-      '.tl-modal-data-dot { width: 6px; height: 6px; border-radius: 50%; }' +
-      '.tl-modal-data-label { color: #e6edf3; font-size: 11px; }' +
-      '.tl-modal-risk { background: #0a0e17; border: 1px solid; border-radius: 8px; padding: 12px; }' +
-      '.tl-modal-risk-score { font-size: 14px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }' +
-      '.tl-modal-reasons { display: flex; flex-direction: column; gap: 4px; }' +
-      '.tl-modal-reason { color: #8b949e; font-size: 11px; padding-left: 10px; position: relative; }' +
-      '.tl-modal-reason::before { content: "\\2022"; position: absolute; left: 0; color: #ff3b5c; }' +
-      '.tl-modal-actions { padding: 16px 28px 24px; display: flex; gap: 12px; justify-content: flex-end; }' +
-      '.tl-modal-btn { padding: 10px 24px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }' +
-      '.tl-btn-cancel { background: transparent; color: #8b949e; border: 1px solid #1e2d3d; }' +
-      '.tl-btn-cancel:hover { background: #1a2233; }' +
-      '.tl-btn-approve { background: #00d4ff; color: #0a0e17; }' +
-      '.tl-btn-approve:hover { background: #00b8e6; }';
+  function destinationKey(dest) {
+    return [dest.hostname, dest.pathname, dest.method, dest.protocol, dest.target].join('|');
   }
 
-  // Intercept all form submissions
-  document.addEventListener('submit', function(e) {
-    if (!INTERCEPT_ENABLED) return;
+  function fieldsKeyFromCategories(cats) {
+    return cats.slice().sort().join(',');
+  }
 
-    var form = e.target;
+  // ---- Submit-time review (second layer) ----
+  document.addEventListener('invalid', function (e) {
+    const form = e.target && e.target.form ? e.target.form : null;
+    if (form) approvals.delete(form);
+  }, true);
+
+  document.addEventListener('submit', function (e) {
+    const form = e.target;
     if (!form || form.tagName !== 'FORM') return;
+    if (form.closest && form.closest('#shivax-ui-host, #shivax-page-warning-host')) return;
 
-    if (approved.has(form)) { approved.delete(form); return; }
+    const dest = getDestinationInfo(form, e.submitter);
+    const fieldCats = getSensitiveFieldCategories(form);
+    const dKey = destinationKey(dest);
+    const fKey = fieldsKeyFromCategories(fieldCats);
 
-    // Don't intercept the extension's own forms
-    if (form.closest('#trustlens-intercept')) return;
-
-    var destInfo = getDestinationInfo(form, e.submitter);
-    var dataTypes = getDataTypes(form);
-    var risk = assessFormRisk(destInfo, dataTypes);
-
-    // Always intercept if there are sensitive fields or external destination
-    var hasSensitive = dataTypes.some(function(t) { return t.risk === 'critical' || t.risk === 'high'; });
-    var shouldIntercept = hasSensitive || destInfo.isExternal || risk.score >= 15;
-
-    if (shouldIntercept) {
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-      interceptedCount++;
-      createInterceptModal(form, destInfo, dataTypes, risk, e.submitter);
-      return false;
+    // Single-use approval check. Any mismatch (changed destination or fields) forces fresh review.
+    if (approvals.has(form)) {
+      const token = approvals.get(form);
+      approvals.delete(form);
+      if (token && token.destinationKey === dKey && token.fieldsKey === fKey && Date.now() <= token.expiresAt) {
+        return; // allowed once
+      }
+      // Fall through: destination changed or token expired -> review again.
     }
-  }, true); // Use capture phase to intercept before other handlers
 
-  // Listen for toggle messages
-  chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
-    if (message.type === 'TOGGLE_INTERCEPT') {
-      INTERCEPT_ENABLED = message.enabled;
-      sendResponse({ enabled: INTERCEPT_ENABLED });
-    }
-    if (message.type === 'GET_INTERCEPT_STATUS') {
-      sendResponse({ enabled: INTERCEPT_ENABLED, intercepted: interceptedCount });
-    }
-    return true;
-  });
+    const settings = runtime.settings;
+    if (!settings.submitReviewEnabled || !settings.intentFirewallEnabled) return;
+    if (modalOpen) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+
+    let analysis;
+    try { analysis = getActiveAnalysis(); } catch (err) { return; }
+    if (!shouldInterveneOnSubmit(analysis, dest, fieldCats)) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+
+    modalOpen = true;
+    const submitter = e.submitter && e.submitter.isConnected ? e.submitter : undefined;
+    const risk = analysis.risk;
+    saveHistory({
+      domain: location.hostname,
+      score: risk.score,
+      level: risk.level,
+      intentId: (analysis.intentAnalysis.intent && analysis.intentAnalysis.intent.expectedId) || 'uncertain',
+      kind: 'replay'
+    });
+
+    SHIVAXInterventionUI.open({
+      mode: 'submit',
+      analysis: analysis,
+      risk: risk,
+      destination: analysis.destination,
+      lang: settings.language,
+      recompute: function (sel) {
+        const updated = getActiveAnalysis(sel);
+        return { analysis: updated, risk: updated.risk, destination: updated.destination };
+      },
+      callbacks: {
+        onStateChange: function (updatedAnalysis) {
+          runtime.lastAnalysis = updatedAnalysis;
+          runtime.lastRisk = updatedAnalysis.risk;
+        },
+        onCancel: function (reason) {
+          modalOpen = false;
+          approvals.delete(form);
+          // Submission stays cancelled. No values are read or stored.
+          if (reason === 'return-to-safety') {
+            try {
+              if (history.length > 1) history.back();
+              else location.href = 'about:blank';
+            } catch (err) {}
+          }
+        },
+        onApprove: function () {
+          modalOpen = false;
+          // Re-read current destination fresh: if it changed while the dialog was open, do not approve.
+          const freshDest = getDestinationInfo(form, submitter && submitter.isConnected ? submitter : null);
+          const freshCats = getSensitiveFieldCategories(form);
+          approvals.set(form, {
+            destinationKey: destinationKey(freshDest),
+            fieldsKey: fieldsKeyFromCategories(freshCats),
+            expiresAt: Date.now() + 5000
+          });
+          try {
+            HTMLFormElement.prototype.requestSubmit.call(form, submitter && submitter.isConnected ? submitter : undefined);
+          } catch (err) {
+            approvals.delete(form);
+          }
+        },
+        onClose: function (reason) {
+          modalOpen = false;
+          approvals.delete(form);
+          if (lockedField) unlockField(false);
+        }
+      }
+    });
+  }, true);
+
+  runtime.describeSensitiveField = describeSensitiveField;
 })();

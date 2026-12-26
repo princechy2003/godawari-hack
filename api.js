@@ -1,94 +1,61 @@
-const TrustLensAPI = {
+// SHIVAX optional backend client.
+// The extension works fully without the backend. When enabled in Settings,
+// the full page address is sent to the SHIVAX backend for:
+//   - RDAP domain registration observations
+//   - TLS certificate inspection
+//   - Redirect analysis
+//   - Optional Google Safe Browsing check (if the backend has a key)
+const SHIVAXAPI = {
   _workingUrl: null,
-  _checked: false,
+  _checkedAt: 0,
 
-  // Try each API URL until one works
-  async _findWorkingServer() {
-    if (this._workingUrl) return this._workingUrl;
-
-    var urls = TrustLensConfig.API_URLS;
-    for (var i = 0; i < urls.length; i++) {
+  async _findWorkingServer(force) {
+    if (this._workingUrl && !force) return this._workingUrl;
+    const urls = SHIVAXConfig.API_URLS || [];
+    for (let i = 0; i < urls.length; i++) {
       try {
-        var response = await fetch(urls[i] + '/health', {
-          signal: AbortSignal.timeout(3000)
-        });
-        var data = await response.json();
-        if (data.status === 'ok' && data.service === 'trustlens') {
+        const response = await fetch(urls[i] + '/health', { signal: AbortSignal.timeout(3000) });
+        const data = await response.json();
+        if (data && data.status === 'ok' && data.service === 'shivax') {
           this._workingUrl = urls[i];
-          TrustLensConfig.API_URL = urls[i];
+          this._checkedAt = Date.now();
           return urls[i];
         }
-      } catch (e) {
-        // Try next URL
-      }
+      } catch (e) { /* try next URL */ }
     }
     this._workingUrl = null;
     return null;
   },
 
-  async analyzeURL(url) {
-    var serverUrl = this._workingUrl || await this._findWorkingServer();
-    if (!serverUrl) {
-      return { error: 'No server available', available: false };
-    }
+  async checkServerHealth() {
+    const url = await this._findWorkingServer(true);
+    return { available: !!url, url: url || null };
+  },
 
+  // Returns { available: true, safeBrowsing, rdap, tls, redirects, cached? }
+  // or { available: false, error, reason }
+  async analyzeURL(url) {
     try {
-      var response = await fetch(serverUrl + '/api/analyze', {
+      if (!SHIVAXUtils.isValidUrl(url)) return { available: false, error: 'Invalid URL', reason: 'Invalid URL' };
+      const serverUrl = await this._findWorkingServer(false);
+      if (!serverUrl) return { available: false, error: 'Backend not reachable', reason: 'Backend not reachable' };
+      const response = await fetch(serverUrl + '/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url }),
-        signal: AbortSignal.timeout(10000)
+        body: JSON.stringify({ url: url }),
+        signal: AbortSignal.timeout(15000)
       });
-
       if (!response.ok) {
-        return { error: 'Server error', available: false };
+        return { available: false, error: 'Backend error ' + response.status, reason: 'Backend returned status ' + response.status };
       }
-
-      var data = await response.json();
-      return { ...data, available: true };
+      const data = await response.json();
+      return Object.assign({ available: true }, data);
     } catch (err) {
-      return { error: err.message, available: false };
+      return { available: false, error: err && err.message ? err.message : 'Request failed', reason: 'Backend request failed' };
     }
-  },
-
-  async checkServerHealth() {
-    var serverUrl = this._workingUrl || await this._findWorkingServer();
-    return serverUrl !== null;
-  },
-
-  // Combine local analysis with backend enrichment
-  async fullAnalysis(url, localUrlAnalysis, localPageAnalysis) {
-    var result = {
-      url: url,
-      domain: TrustLensUtils.extractDomain(url),
-      local: {
-        urlAnalysis: localUrlAnalysis,
-        pageAnalysis: localPageAnalysis
-      },
-      backend: null,
-      serverAvailable: false
-    };
-
-    // Try backend enrichment
-    if (TrustLensConfig.ENABLE_BACKEND) {
-      var backend = await this.analyzeURL(url);
-      if (backend.available && !backend.error) {
-        result.backend = backend;
-        result.serverAvailable = true;
-      }
-    }
-
-    // Calculate combined risk score
-    result.riskResult = TrustLensScanner.getWeightedScore(
-      localUrlAnalysis,
-      localPageAnalysis,
-      result.backend
-    );
-
-    return result;
   }
 };
 
-if (typeof module !== 'undefined') {
-  module.exports = TrustLensAPI;
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = SHIVAXAPI;
 }

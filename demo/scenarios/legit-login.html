@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HimalPay Wallet — Log in</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f7fb; color: #17233a; margin: 0; padding: 26px 22px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .logo { width: 36px; height: 36px; border-radius: 10px; background: #0e7a5f; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .brand b { font-size: 17px; }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p { font-size: 13px; line-height: 1.55; color: #41506b; margin: 0 0 14px; }
+    form { background: #fff; border: 1px solid #d9e2ef; border-radius: 14px; padding: 18px; max-width: 360px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
+    input[type="email"], input[type="password"] { width: 100%; padding: 9px 10px; border: 1px solid #c4d0e2; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; font-size: 12px; }
+    button { width: 100%; padding: 10px; border: none; border-radius: 9px; background: #0e7a5f; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .safe { margin-top: 14px; font-size: 11.5px; color: #5b6a85; }
+  </style>
+</head>
+<body>
+  <div class="brand"><div class="logo">H</div><b>HimalPay Wallet</b></div>
+  <h1>Welcome back to HimalPay</h1>
+  <p>Log in to your wallet to send money, pay bills and view your balance. HimalPay never asks for your password or OTP by phone or message.</p>
+  <form action="/login" method="post" autocomplete="off">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="off">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="off">
+    <div class="row"><label for="remember" style="margin:0;font-weight:400"><input id="remember" type="checkbox"> Remember this device</label></div>
+    <button type="submit">Log in</button>
+  </form>
+  <p class="safe">Demo page · fictional wallet · do not enter real details.</p>
+</body>
+</html>

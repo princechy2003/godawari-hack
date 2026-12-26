@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHIVAX Intent Firewall — Offline Demo</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="demo-header">
+    <div class="demo-brand">
+      <div class="demo-mark" aria-hidden="true">SX</div>
+      <div>
+        <h1>SHIVAX <span class="demo-accent">OFFLINE DEMO</span></h1>
+        <p>Intent Firewall · fictional brands · no real accounts · no network calls</p>
+      </div>
+    </div>
+    <div class="demo-header-tools">
+      <label class="demo-inline-toggle"><input type="checkbox" id="demo-voice-toggle" checked> Voice</label>
+      <button type="button" id="demo-lang" class="demo-btn demo-btn-ghost">नेपाली</button>
+    </div>
+  </header>
+
+  <div class="demo-disclaimer" role="note">
+    <strong>Demo only.</strong> All brands, pages and forms are fictional. Do not enter real passwords, codes, card numbers or personal details. Nothing is submitted or sent anywhere.
+  </div>
+
+  <nav class="demo-scenarios" id="demo-scenarios" aria-label="Demo scenarios"></nav>
+
+  <main class="demo-main">
+    <section class="demo-preview" aria-label="Selected scenario preview">
+      <div class="demo-browser">
+        <div class="demo-browser-bar">
+          <span class="demo-dot" aria-hidden="true"></span><span class="demo-dot" aria-hidden="true"></span><span class="demo-dot" aria-hidden="true"></span>
+          <div class="demo-address" id="demo-address">https://…</div>
+          <span class="demo-mock-badge">SIMULATED ADDRESS</span>
+        </div>
+        <iframe id="demo-frame" title="Demo scenario page" sandbox="allow-same-origin" src="about:blank"></iframe>
+      </div>
+      <p class="demo-caption" id="demo-caption">This browser frame shows a local demo page. The address bar above is simulated; the real page is served from this folder.</p>
+    </section>
+
+    <section class="demo-panel" aria-label="SHIVAX analysis">
+      <div class="demo-actions">
+        <button type="button" id="demo-run" class="demo-btn demo-btn-primary">Check this page</button>
+        <button type="button" id="demo-review" class="demo-btn demo-btn-warn" disabled>Open Intent Firewall</button>
+        <button type="button" id="demo-replay" class="demo-btn" disabled>Open Scam Replay</button>
+      </div>
+      <div id="demo-analysis" class="demo-analysis">
+        <div class="demo-empty" id="demo-empty">
+          <p>Select a scenario, then press <strong>Check this page</strong>.</p>
+          <p class="demo-small">The same engine as the extension runs locally: <code>SHIVAXIntentEngine.analyzeContext()</code>.</p>
+        </div>
+      </div>
+      <div class="demo-flow-note" id="demo-flow-note"></div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <p>Scores are heuristic risk indicators, not measured probabilities. AI output is advisory. Scam Replay outcomes are simulations of potential outcomes.</p>
+  </footer>
+
+  <script src="../engine/utils.js"></script>
+  <script src="../engine/config.js"></script>
+  <script src="../engine/scanner.js"></script>
+  <script src="../engine/analyzer.js"></script>
+  <script src="../engine/intent-rules.js"></script>
+  <script src="../engine/manipulation-detector.js"></script>
+  <script src="../engine/authorization-check.js"></script>
+  <script src="../engine/destination-visualizer.js"></script>
+  <script src="../engine/replay-script.js"></script>
+  <script src="../engine/voice.js"></script>
+  <script src="../engine/model/shivax-ai-model.js"></script>
+  <script src="../engine/ai-model.js"></script>
+  <script src="../engine/context-analyzer.js"></script>
+  <script src="../engine/intent-engine.js"></script>
+  <script src="../engine/intervention-ui.js"></script>
+  <script src="demo-harness.js"></script>
+</body>
+</html>

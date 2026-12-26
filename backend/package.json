@@ -1,0 +1,21 @@
+{
+  "name": "shivax-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional backend intelligence for the SHIVAX Intent Firewall browser extension (RDAP, TLS, redirects, Safe Browsing).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node ../tests/backend.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}

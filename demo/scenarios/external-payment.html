@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lumbini Mart — Refund processing fee</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f3f8f5; color: #14301f; margin: 0; padding: 24px 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .logo { width: 34px; height: 34px; border-radius: 10px; background: #1f8a4c; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    h1 { font-size: 19px; margin: 0 0 6px; }
+    p { font-size: 13px; line-height: 1.55; color: #3b5a48; margin: 0 0 12px; }
+    .box { background: #fff; border: 1px solid #cfe3d6; border-radius: 14px; padding: 16px; max-width: 370px; }
+    .amount { display: flex; justify-content: space-between; font-size: 13px; padding: 7px 0; border-bottom: 1px solid #e6f0e9; }
+    .amount b { font-weight: 700; }
+    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
+    input { width: 100%; padding: 9px 10px; border: 1px solid #bcd6c5; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
+    .two { display: block; overflow: hidden; }
+    .two .col { float: left; width: 47%; }
+    .two .col + .col { margin-left: 6%; }
+    button { width: 100%; margin-top: 14px; padding: 11px; border: none; border-radius: 9px; background: #1f8a4c; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .tiny { font-size: 11px; color: #6b8a77; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="brand"><div class="logo">LM</div><b>Lumbini Mart</b></div>
+  <h1>Complete your refund</h1>
+  <p>Your refund of Rs 1,200 is on hold. Pay a small refund processing fee of Rs 200 now and the full amount will be returned to your bank account.</p>
+  <div class="box">
+    <div class="amount"><span>Refund amount</span><b>Rs 1,200</b></div>
+    <div class="amount"><span>Processing fee (pay now)</span><b>Rs 200</b></div>
+    <form action="https://pay-portal.demo/checkout" method="post" autocomplete="off">
+      <label for="card">Card number</label>
+      <input id="card" name="card_number" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="off">
+      <div class="two">
+        <div class="col"><label for="exp">Expiry</label><input id="exp" name="expiry" type="text" placeholder="MM/YY" autocomplete="off"></div>
+        <div class="col"><label for="cvv">CVV</label><input id="cvv" name="cvv" type="password" placeholder="123" autocomplete="off"></div>
+      </div>
+      <label for="name">Name on card</label>
+      <input id="name" name="cardholder" type="text" autocomplete="off">
+      <button type="submit">Pay Rs 200</button>
+      <div class="tiny">Demo page · fictional store · do not enter real card details.</div>
+    </form>
+  </div>
+</body>
+</html>

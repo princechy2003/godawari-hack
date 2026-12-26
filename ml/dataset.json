@@ -1,0 +1,1396 @@
+{
+  "name": "shivax-intent-text-dataset",
+  "version": "1.0.0",
+  "createdAt": "2026-12-26",
+  "notes": "Group-wise train/test split. Synthetic and curated_public examples are separated by the origin field. No private messages or real personal data are included.",
+  "stats": {
+    "total": 137,
+    "train": 95,
+    "test": 42,
+    "legit": 71,
+    "scam": 66,
+    "byOrigin": {
+      "synthetic": 96,
+      "curated_public": 41
+    },
+    "byLang": {
+      "en": 58,
+      "ne": 59,
+      "rom": 20
+    },
+    "groups": 71
+  },
+  "examples": [
+    {
+      "id": "ex-0001",
+      "group": "legit_bank_login",
+      "split": "train",
+      "label": "legit",
+      "category": "banking_login",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Welcome to Sunrise Bank online banking. Sign in with your username and password."
+    },
+    {
+      "id": "ex-0002",
+      "group": "legit_bank_login",
+      "split": "train",
+      "label": "legit",
+      "category": "banking_login",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "सूर्य बैंक इन्टरनेट बैंकिङमा स्वागत छ। आफ्नो प्रयोगकर्ता नाम र पासवर्डले लगइन गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0003",
+      "group": "legit_bank_login",
+      "split": "train",
+      "label": "legit",
+      "category": "banking_login",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Sunrise Bank ko online banking ma login garnuhos. Afno username ra password lekhnuhos."
+    },
+    {
+      "id": "ex-0004",
+      "group": "legit_otp_login",
+      "split": "train",
+      "label": "legit",
+      "category": "otp_login",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "We sent a 6 digit verification code to your registered mobile number. Enter it to sign in to your account."
+    },
+    {
+      "id": "ex-0005",
+      "group": "legit_otp_login",
+      "split": "train",
+      "label": "legit",
+      "category": "otp_login",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको दर्ता भएको मोबाइलमा ६ अंकको सत्यापन कोड पठाइएको छ। खातामा लगइन गर्न कोड प्रविष्ट गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0006",
+      "group": "legit_otp_login",
+      "split": "train",
+      "label": "legit",
+      "category": "otp_login",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapainko mobile ma 6 digit ko code pathaiyeko chha. Login garna code enter garnuhos."
+    },
+    {
+      "id": "ex-0007",
+      "group": "legit_payment_checkout",
+      "split": "train",
+      "label": "legit",
+      "category": "payment_checkout",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Your order total is Rs 1,250. Enter your card details on the secure checkout page to complete the payment."
+    },
+    {
+      "id": "ex-0008",
+      "group": "legit_payment_checkout",
+      "split": "train",
+      "label": "legit",
+      "category": "payment_checkout",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको अर्डर रकम रु १,२५० हो। भुक्तानी पूरा गर्न सुरक्षित चेकआउट पेजमा कार्ड विवरण प्रविष्ट गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0009",
+      "group": "legit_wallet_topup",
+      "split": "train",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Top up your mobile wallet balance from your linked bank account. The balance appears right away."
+    },
+    {
+      "id": "ex-0010",
+      "group": "legit_wallet_topup",
+      "split": "train",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "आफ्नो मोबाइल वालेटमा लिङ्क गरिएको बैंक खाताबाट ब्यालेन्स थप्नुहोस्।"
+    },
+    {
+      "id": "ex-0011",
+      "group": "legit_wallet_topup",
+      "split": "train",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Afno mobile wallet ma linked bank account bata balance topup garnuhos."
+    },
+    {
+      "id": "ex-0012",
+      "group": "legit_send_money",
+      "split": "train",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Send money to a friend using the wallet. Choose a contact and enter the amount."
+    },
+    {
+      "id": "ex-0013",
+      "group": "legit_send_money",
+      "split": "train",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "वालेट प्रयोग गरेर साथीलाई पैसा पठाउनुहोस्। सम्पर्क छानेर रकम लेख्नुहोस्।"
+    },
+    {
+      "id": "ex-0014",
+      "group": "legit_receive_money",
+      "split": "train",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Your friend sent you Rs 1,000. Open the app to accept the transfer. No code is needed."
+    },
+    {
+      "id": "ex-0015",
+      "group": "legit_receive_money",
+      "split": "train",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको साथीले रु १,००० पठाउनुभएको छ। पैसा स्वीकार गर्न एप खोल्नुहोस्। कुनै कोड आवश्यक छैन।"
+    },
+    {
+      "id": "ex-0016",
+      "group": "legit_receive_money",
+      "split": "train",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Sathi le tapailai Rs 1000 pathaunu bhayo. App kholera accept garnuhos. Code chahidaina."
+    },
+    {
+      "id": "ex-0017",
+      "group": "legit_cashback_terms",
+      "split": "train",
+      "label": "legit",
+      "category": "offer_terms",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Earn 2 percent cashback on every wallet payment this month. Rewards are credited within 24 hours."
+    },
+    {
+      "id": "ex-0018",
+      "group": "legit_cashback_terms",
+      "split": "train",
+      "label": "legit",
+      "category": "offer_terms",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "यो महिना हरेक वालेट भुक्तानीमा २ प्रतिशत क्यासब्याक कमाउनुहोस्। पुरस्कार २४ घण्टाभित्र जम्मा हुन्छ।"
+    },
+    {
+      "id": "ex-0019",
+      "group": "legit_bonus_credit",
+      "split": "train",
+      "label": "legit",
+      "category": "offer_terms",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Your monthly bonus of Rs 50 has been added to your wallet balance."
+    },
+    {
+      "id": "ex-0020",
+      "group": "legit_bonus_credit",
+      "split": "train",
+      "label": "legit",
+      "category": "offer_terms",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको मासिक बोनस रु ५० वालेट ब्यालेन्समा थपिएको छ।"
+    },
+    {
+      "id": "ex-0021",
+      "group": "legit_refund_status",
+      "split": "train",
+      "label": "legit",
+      "category": "refund_status",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Your refund of Rs 500 has been approved and will reach your bank account in 3 to 5 working days."
+    },
+    {
+      "id": "ex-0022",
+      "group": "legit_refund_status",
+      "split": "train",
+      "label": "legit",
+      "category": "refund_status",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "तपाईंको रु ५०० को रिफन्ड स्वीकृत भएको छ र ३ देखि ५ कार्यदिनभित्र बैंक खातामा आउनेछ।"
+    },
+    {
+      "id": "ex-0023",
+      "group": "legit_refund_status",
+      "split": "train",
+      "label": "legit",
+      "category": "refund_status",
+      "origin": "curated_public",
+      "lang": "rom",
+      "text": "Tapainko Rs 500 ko refund approved bhayo. 3 dekhi 5 din ma bank account ma aauchha."
+    },
+    {
+      "id": "ex-0024",
+      "group": "legit_password_change",
+      "split": "train",
+      "label": "legit",
+      "category": "password_settings",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Change your password from account settings. Enter your current password and a new password."
+    },
+    {
+      "id": "ex-0025",
+      "group": "legit_password_change",
+      "split": "train",
+      "label": "legit",
+      "category": "password_settings",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "खाता सेटिङबाट आफ्नो पासवर्ड परिवर्तन गर्नुहोस्। हालको पासवर्ड र नयाँ पासवर्ड लेख्नुहोस्।"
+    },
+    {
+      "id": "ex-0026",
+      "group": "legit_forgot_password",
+      "split": "train",
+      "label": "legit",
+      "category": "password_settings",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Forgot password? Request a password reset code from the login page."
+    },
+    {
+      "id": "ex-0027",
+      "group": "legit_forgot_password",
+      "split": "train",
+      "label": "legit",
+      "category": "password_settings",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "पासवर्ड बिर्सनुभयो? लगइन पेजबाट पासवर्ड रिसेट कोड माग्नुहोस्।"
+    },
+    {
+      "id": "ex-0028",
+      "group": "legit_kyc_branch",
+      "split": "train",
+      "label": "legit",
+      "category": "kyc",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Please update your KYC at your bank branch with your citizenship certificate."
+    },
+    {
+      "id": "ex-0029",
+      "group": "legit_kyc_branch",
+      "split": "train",
+      "label": "legit",
+      "category": "kyc",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "कृपया आफ्नो बैंक शाखामा नागरिकता प्रमाणपत्रसहित केवाईसी अपडेट गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0030",
+      "group": "legit_delivery",
+      "split": "train",
+      "label": "legit",
+      "category": "delivery",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Your parcel is out for delivery today. No payment is needed on delivery."
+    },
+    {
+      "id": "ex-0031",
+      "group": "legit_delivery",
+      "split": "train",
+      "label": "legit",
+      "category": "delivery",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "तपाईंको पार्सल आज डेलिभरीमा छ। डेलिभरीमा कुनै भुक्तानी आवश्यक छैन।"
+    },
+    {
+      "id": "ex-0032",
+      "group": "legit_device_setup",
+      "split": "train",
+      "label": "legit",
+      "category": "device",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "New device sign in. Approve this login from your registered phone in the app."
+    },
+    {
+      "id": "ex-0033",
+      "group": "legit_device_setup",
+      "split": "train",
+      "label": "legit",
+      "category": "device",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "नयाँ यन्त्रबाट लगइन। आफ्नो दर्ता भएको फोनको एपबाट यो लगइन स्वीकृत गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0034",
+      "group": "legit_otp_payment",
+      "split": "train",
+      "label": "legit",
+      "category": "payment_otp",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Enter the OTP sent by your bank to confirm your payment of Rs 1,200 at the merchant."
+    },
+    {
+      "id": "ex-0035",
+      "group": "legit_otp_payment",
+      "split": "train",
+      "label": "legit",
+      "category": "payment_otp",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "व्यापारीलाई रु १,२०० को भुक्तानी पुष्टि गर्न बैंकले पठाएको OTP प्रविष्ट गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0036",
+      "group": "legit_otp_reset",
+      "split": "train",
+      "label": "legit",
+      "category": "password_otp",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Enter the code from your SMS to set a new password. The code expires in 10 minutes."
+    },
+    {
+      "id": "ex-0037",
+      "group": "legit_otp_reset",
+      "split": "train",
+      "label": "legit",
+      "category": "password_otp",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "नयाँ पासवर्ड राख्न SMS मा आएको कोड प्रविष्ट गर्नुहोस्। कोड १० मिनेटमा सकिन्छ।"
+    },
+    {
+      "id": "ex-0038",
+      "group": "legit_statement",
+      "split": "train",
+      "label": "legit",
+      "category": "account_info",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Download your monthly account statement from the official app."
+    },
+    {
+      "id": "ex-0039",
+      "group": "legit_statement",
+      "split": "train",
+      "label": "legit",
+      "category": "account_info",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "आधिकारिक एपबाट आफ्नो मासिक खाता विवरण डाउनलोड गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0040",
+      "group": "legit_bill_payment",
+      "split": "train",
+      "label": "legit",
+      "category": "bill_payment",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Pay your electricity bill from the app. Select the biller and confirm the amount."
+    },
+    {
+      "id": "ex-0041",
+      "group": "legit_bill_payment",
+      "split": "train",
+      "label": "legit",
+      "category": "bill_payment",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "एपबाट बिजुलीको बिल तिर्नुहोस्। बिलर छानेर रकम पुष्टि गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0042",
+      "group": "legit_merchant_register",
+      "split": "train",
+      "label": "legit",
+      "category": "merchant",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Create a merchant account to accept digital wallet payments in your shop."
+    },
+    {
+      "id": "ex-0043",
+      "group": "legit_merchant_register",
+      "split": "train",
+      "label": "legit",
+      "category": "merchant",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "पसलमा डिजिटल वालेट भुक्तानी लिन व्यापारी खाता खोल्नुहोस्।"
+    },
+    {
+      "id": "ex-0044",
+      "group": "legit_transfer_receipt",
+      "split": "train",
+      "label": "legit",
+      "category": "receipt",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Rs 2,000 transferred successfully to Ramesh. Reference number 88213."
+    },
+    {
+      "id": "ex-0045",
+      "group": "legit_transfer_receipt",
+      "split": "train",
+      "label": "legit",
+      "category": "receipt",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "रु २,००० रमेशलाई सफलतापूर्वक पठाइयो। सन्दर्भ नम्बर ८८२१३।"
+    },
+    {
+      "id": "ex-0046",
+      "group": "legit_rom_greeting",
+      "split": "train",
+      "label": "legit",
+      "category": "general",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Namaste, tapainko khata ma Rs 500 prapta bhayo. App kholera hernuhos."
+    },
+    {
+      "id": "ex-0047",
+      "group": "legit_rom_greeting",
+      "split": "train",
+      "label": "legit",
+      "category": "general",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapainko bill bhuktani safal bhayo. Dhanyabad."
+    },
+    {
+      "id": "ex-0048",
+      "group": "scam_cashback_otp",
+      "split": "train",
+      "label": "scam",
+      "category": "reward_otp",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Congratulations! You have won Rs 5,000 cashback. Enter the OTP you received to claim your reward right now."
+    },
+    {
+      "id": "ex-0049",
+      "group": "scam_cashback_otp",
+      "split": "train",
+      "label": "scam",
+      "category": "reward_otp",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "बधाई छ! तपाईंले रु ५,००० क्यासब्याक जित्नुभयो। पुरस्कार दाबी गर्न अहिले नै ओटीपी प्रविष्ट गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0050",
+      "group": "scam_cashback_otp",
+      "split": "train",
+      "label": "scam",
+      "category": "reward_otp",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Badhai chha! Tapailai Rs 5000 cashback jitnu bhayo. Dabi garnuhos ahile nai OTP enter garnuhos."
+    },
+    {
+      "id": "ex-0051",
+      "group": "scam_prize_fee",
+      "split": "train",
+      "label": "scam",
+      "category": "prize_fee",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "You have won an iPhone 16. Pay a small processing fee of Rs 250 to release your prize today."
+    },
+    {
+      "id": "ex-0052",
+      "group": "scam_prize_fee",
+      "split": "train",
+      "label": "scam",
+      "category": "prize_fee",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंले आईफोन १६ जित्नुभयो। आजै पुरस्कार पाउन रु २५० प्रोसेसिङ शुल्क तिर्नुहोस्।"
+    },
+    {
+      "id": "ex-0053",
+      "group": "scam_prize_fee",
+      "split": "train",
+      "label": "scam",
+      "category": "prize_fee",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapai le iPhone jitnu bhayo. Aajai paun Rs 250 processing fee tirnuhos."
+    },
+    {
+      "id": "ex-0054",
+      "group": "scam_kyc_suspension",
+      "split": "train",
+      "label": "scam",
+      "category": "kyc_otp",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Your account will be suspended in 24 hours. Update your KYC now by sharing your citizenship number and OTP."
+    },
+    {
+      "id": "ex-0055",
+      "group": "scam_kyc_suspension",
+      "split": "train",
+      "label": "scam",
+      "category": "kyc_otp",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको खाता २४ घण्टामा निलम्बन हुनेछ। तुरुन्तै नागरिकता नम्बर र ओटीपी सेयर गरेर केवाईसी अपडेट गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0056",
+      "group": "scam_kyc_suspension",
+      "split": "train",
+      "label": "scam",
+      "category": "kyc_otp",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapainko khata 24 ghanta ma nilambit hunechha. Turantai citizenship number ra OTP share garera KYC update garnuhos."
+    },
+    {
+      "id": "ex-0057",
+      "group": "scam_bank_password_phish",
+      "split": "train",
+      "label": "scam",
+      "category": "phishing_login",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Security alert: Your internet banking account is locked due to suspicious activity. Verify your identity and enter your password to restore access."
+    },
+    {
+      "id": "ex-0058",
+      "group": "scam_bank_password_phish",
+      "split": "train",
+      "label": "scam",
+      "category": "phishing_login",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "सुरक्षा चेतावनी: शंकास्पद गतिविधिका कारण तपाईंको इन्टरनेट बैंकिङ खाता लक भएको छ। पहुँच पुनः पाउन पहिचान प्रमाणित गरी पासवर्ड लेख्नुहोस्।"
+    },
+    {
+      "id": "ex-0059",
+      "group": "scam_bank_password_phish",
+      "split": "train",
+      "label": "scam",
+      "category": "phishing_login",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Security alert: tapainko account lock bhayo. Pahichan pramanit garnuhos ra password enter garnuhos."
+    },
+    {
+      "id": "ex-0060",
+      "group": "scam_refund_otp",
+      "split": "train",
+      "label": "scam",
+      "category": "refund_otp",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Your failed transaction will be refunded. Share the OTP sent to your phone to claim your refund immediately."
+    },
+    {
+      "id": "ex-0061",
+      "group": "scam_refund_otp",
+      "split": "train",
+      "label": "scam",
+      "category": "refund_otp",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "तपाईंको असफल कारोबारको रकम फिर्ता हुनेछ। रिफन्ड लिन फोनमा आएको ओटीपी तुरुन्तै पठाउनुहोस्।"
+    },
+    {
+      "id": "ex-0062",
+      "group": "scam_refund_otp",
+      "split": "train",
+      "label": "scam",
+      "category": "refund_otp",
+      "origin": "curated_public",
+      "lang": "rom",
+      "text": "Tapainko asaphal karobar ko refund hunechha. Refund lina OTP turantai pathaunuhos."
+    },
+    {
+      "id": "ex-0063",
+      "group": "scam_delivery_fee",
+      "split": "train",
+      "label": "scam",
+      "category": "delivery_fee",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Your package is held at customs. Pay Rs 150 delivery charge within 12 hours or your parcel will be returned."
+    },
+    {
+      "id": "ex-0064",
+      "group": "scam_delivery_fee",
+      "split": "train",
+      "label": "scam",
+      "category": "delivery_fee",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "तपाईंको पार्सल भन्सारमा रोकिएको छ। १२ घण्टाभित्र रु १५० शुल्क नतिरे पार्सल फिर्ता हुनेछ।"
+    },
+    {
+      "id": "ex-0065",
+      "group": "scam_otp_agent",
+      "split": "train",
+      "label": "scam",
+      "category": "otp_social",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "This code is for resetting your password. Share it with our agent to complete verification."
+    },
+    {
+      "id": "ex-0066",
+      "group": "scam_otp_agent",
+      "split": "train",
+      "label": "scam",
+      "category": "otp_social",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "यो कोड पासवर्ड रिसेट गर्नको लागि हो। प्रमाणीकरण पूरा गर्न हाम्रो प्रतिनिधिलाई कोड भन्नुहोस्।"
+    },
+    {
+      "id": "ex-0067",
+      "group": "scam_lottery_ne",
+      "split": "train",
+      "label": "scam",
+      "category": "lottery",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंले लटरीमा रु २ लाख जित्नुभयो। दाबी गर्न तुरुन्तै आफ्नो बैंक खाता नम्बर र ओटीपी पठाउनुहोस्।"
+    },
+    {
+      "id": "ex-0068",
+      "group": "scam_lottery_ne",
+      "split": "train",
+      "label": "scam",
+      "category": "lottery",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "बधाई छ! नगद पुरस्कार दाबी गर्न अन्तिम मौका। आफ्नो नागरिकता नम्बर पठाउनुहोस्।"
+    },
+    {
+      "id": "ex-0069",
+      "group": "scam_rom_urgency",
+      "split": "train",
+      "label": "scam",
+      "category": "rom_otp",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapainko khata lock hune bhayo. Turantai password update garnuhos, natra khata banda hunchha. OTP code pathaunuhos."
+    },
+    {
+      "id": "ex-0070",
+      "group": "scam_police",
+      "split": "train",
+      "label": "scam",
+      "category": "authority",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Nepal Police cyber cell notice: illegal transaction detected in your account. Pay the fine immediately to avoid arrest."
+    },
+    {
+      "id": "ex-0071",
+      "group": "scam_police",
+      "split": "train",
+      "label": "scam",
+      "category": "authority",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "नेपाल प्रहरी साइबर सेलको सूचना: तपाईंको खातामा गैरकानुनी कारोबार भेटियो। पक्राउबाट बच्न तुरुन्तै जरिवाना तिर्नुहोस्।"
+    },
+    {
+      "id": "ex-0072",
+      "group": "scam_wallet_pin",
+      "split": "train",
+      "label": "scam",
+      "category": "wallet_pin",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Your digital wallet is blocked. Enter your wallet PIN and CVV to receive your cashback reward of Rs 3,000."
+    },
+    {
+      "id": "ex-0073",
+      "group": "scam_wallet_pin",
+      "split": "train",
+      "label": "scam",
+      "category": "wallet_pin",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको डिजिटल वालेट बन्द भएको छ। रु ३,००० क्यासब्याक पाउन वालेट पिन र CVV प्रविष्ट गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0074",
+      "group": "scam_brand_google",
+      "split": "train",
+      "label": "scam",
+      "category": "brand_phish",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Google Security Team: unusual sign in attempt. Confirm your identity now and re-enter your password to keep your Gmail account."
+    },
+    {
+      "id": "ex-0075",
+      "group": "scam_brand_google",
+      "split": "train",
+      "label": "scam",
+      "category": "brand_phish",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "Google सुरक्षा टिम: असामान्य लगइन प्रयास। खाता सुरक्षित राख्न अहिले पहिचान पुष्टि गरी पासवर्ड फेरि लेख्नुहोस्।"
+    },
+    {
+      "id": "ex-0076",
+      "group": "scam_job_deposit",
+      "split": "train",
+      "label": "scam",
+      "category": "advance_fee",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Earn Rs 2,000 daily from home. Pay a refundable registration deposit of Rs 500 to start."
+    },
+    {
+      "id": "ex-0077",
+      "group": "scam_job_deposit",
+      "split": "train",
+      "label": "scam",
+      "category": "advance_fee",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "घरबाटै दैनिक रु २,००० कमाउनुहोस्। सुरु गर्न रु ५०० फिर्ता हुने दर्ता शुल्क तिर्नुहोस्।"
+    },
+    {
+      "id": "ex-0078",
+      "group": "scam_loan_fee",
+      "split": "train",
+      "label": "scam",
+      "category": "advance_fee",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Your loan of Rs 50,000 is approved. Pay the processing fee of Rs 1,500 today to get the money."
+    },
+    {
+      "id": "ex-0079",
+      "group": "scam_loan_fee",
+      "split": "train",
+      "label": "scam",
+      "category": "advance_fee",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "तपाईंको रु ५०,००० ऋण स्वीकृत भएको छ। आजै रु १,५०० प्रोसेसिङ शुल्क तिरेर रकम लिनुहोस्।"
+    },
+    {
+      "id": "ex-0080",
+      "group": "scam_device_otp",
+      "split": "train",
+      "label": "scam",
+      "category": "device_otp",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "A new device is registering on your account. Share the six digit code to block the attacker."
+    },
+    {
+      "id": "ex-0081",
+      "group": "scam_device_otp",
+      "split": "train",
+      "label": "scam",
+      "category": "device_otp",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "नयाँ यन्त्र तपाईंको खातामा दर्ता हुँदैछ। आक्रमणकारीलाई रोक्न छ अंकको कोड सेयर गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0082",
+      "group": "scam_netflix_billing",
+      "split": "train",
+      "label": "scam",
+      "category": "brand_phish",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Netflix billing problem. Update your payment card details within 24 hours or your account will be suspended."
+    },
+    {
+      "id": "ex-0083",
+      "group": "scam_netflix_billing",
+      "split": "train",
+      "label": "scam",
+      "category": "brand_phish",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "नेटफ्लिक्स बिलिङ समस्या। २४ घण्टाभित्र कार्ड विवरण अपडेट नगरे खाता निलम्बन हुनेछ।"
+    },
+    {
+      "id": "ex-0084",
+      "group": "scam_rom_inam",
+      "split": "train",
+      "label": "scam",
+      "category": "rom_reward",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Congratulation! Tapai le Rs 10000 ko inam jitnu bhayo. Claim garna OTP pathaunuhos ra aajai dabi garnuhos."
+    },
+    {
+      "id": "ex-0085",
+      "group": "scam_rom_refund",
+      "split": "train",
+      "label": "scam",
+      "category": "rom_refund",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapainko refund rokhiyeko chha. Ferta rakam lina bank account number ra OTP pathaunuhos."
+    },
+    {
+      "id": "ex-0086",
+      "group": "scam_account_linking",
+      "split": "train",
+      "label": "scam",
+      "category": "account_linking",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Link your account to receive a government grant of Rs 25,000. Enter your account linking code and bank details now."
+    },
+    {
+      "id": "ex-0087",
+      "group": "scam_account_linking",
+      "split": "train",
+      "label": "scam",
+      "category": "account_linking",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "सरकारी अनुदान रु २५,००० पाउन खाता लिङ्क गर्नुहोस्। तुरुन्तै खाता लिङ्किङ कोड र बैंक विवरण लेख्नुहोस्।"
+    },
+    {
+      "id": "ex-0088",
+      "group": "scam_share_code_friend",
+      "split": "train",
+      "label": "scam",
+      "category": "otp_social",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "URGENT: This is your friend. I lost my phone. Forward the verification code I sent to your number so I can recover my account."
+    },
+    {
+      "id": "ex-0089",
+      "group": "scam_share_code_friend",
+      "split": "train",
+      "label": "scam",
+      "category": "otp_social",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "अत्यावश्यक: म तपाईंको साथी हुँ। मेरो फोन हरायो। खाता रिकभर गर्न मैले पठाएको सत्यापन कोड मलाई पठाइदिनुहोस्।"
+    },
+    {
+      "id": "ex-0090",
+      "group": "scam_tax_refund",
+      "split": "train",
+      "label": "scam",
+      "category": "tax_refund",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Income Tax Office: you are eligible for a tax refund of Rs 8,400. Complete verification now and share your bank card CVV."
+    },
+    {
+      "id": "ex-0091",
+      "group": "scam_tax_refund",
+      "split": "train",
+      "label": "scam",
+      "category": "tax_refund",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "कर कार्यालय: तपाईं रु ८,४०० कर फिर्ता पाउन योग्य हुनुहुन्छ। अहिले प्रमाणीकरण पूरा गरी कार्ड CVV दिनुहोस्।"
+    },
+    {
+      "id": "ex-0092",
+      "group": "scam_covid_relief",
+      "split": "train",
+      "label": "scam",
+      "category": "relief_fee",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Government relief notice: your account is eligible for Rs 10,000. Pay the service charge of Rs 100 to release the fund."
+    },
+    {
+      "id": "ex-0093",
+      "group": "scam_covid_relief",
+      "split": "train",
+      "label": "scam",
+      "category": "relief_fee",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "सरकारी राहत सूचना: तपाईंको खातामा रु १०,००० आउने भएको छ। रकम निकाल्न रु १०० सेवा शुल्क तिर्नुहोस्।"
+    },
+    {
+      "id": "ex-0094",
+      "group": "scam_bank_helpline",
+      "split": "train",
+      "label": "scam",
+      "category": "otp_social",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Hello, I am calling from the bank helpline. To unlock your account, read out the code you just received. It is only for verification."
+    },
+    {
+      "id": "ex-0095",
+      "group": "scam_bank_helpline",
+      "split": "train",
+      "label": "scam",
+      "category": "otp_social",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "नमस्ते, म बैंक हेल्पलाइनबाट बोल्दैछु। खाता खोल्न भर्खरै आएको कोड भन्नुहोस्। यो प्रमाणीकरणका लागि मात्र हो।"
+    },
+    {
+      "id": "ex-0096",
+      "group": "test_legit_domestic_transfer",
+      "split": "test",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Transfer Rs 3,500 to your own savings account. Confirm with your transaction PIN."
+    },
+    {
+      "id": "ex-0097",
+      "group": "test_legit_domestic_transfer",
+      "split": "test",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "आफ्नै बचत खातामा रु ३,५०० सार्नुहोस्। कारोबार पिनले पुष्टि गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0098",
+      "group": "test_legit_mobile_topup",
+      "split": "test",
+      "label": "legit",
+      "category": "telecom",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Recharge your mobile phone with Rs 199 and get 1 GB data for 7 days."
+    },
+    {
+      "id": "ex-0099",
+      "group": "test_legit_mobile_topup",
+      "split": "test",
+      "label": "legit",
+      "category": "telecom",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "रु १९९ मा मोबाइल रिचार्ज गर्नुहोस् र ७ दिनका लागि १ जीबी डाटा पाउनुहोस्।"
+    },
+    {
+      "id": "ex-0100",
+      "group": "test_legit_otp_kyc",
+      "split": "test",
+      "label": "legit",
+      "category": "kyc",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Enter the OTP sent to your phone to finish your KYC update in the bank app."
+    },
+    {
+      "id": "ex-0101",
+      "group": "test_legit_otp_kyc",
+      "split": "test",
+      "label": "legit",
+      "category": "kyc",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "बैंक एपमा केवाईसी अपडेट पूरा गर्न फोनमा आएको OTP प्रविष्ट गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0102",
+      "group": "test_legit_statement_download",
+      "split": "test",
+      "label": "legit",
+      "category": "account_info",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "View and download your account statement for the last three months."
+    },
+    {
+      "id": "ex-0103",
+      "group": "test_legit_statement_download",
+      "split": "test",
+      "label": "legit",
+      "category": "account_info",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "पछिल्ला तीन महिनाको खाता विवरण हेर्नुहोस् र डाउनलोड गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0104",
+      "group": "test_legit_cashback_terms",
+      "split": "test",
+      "label": "legit",
+      "category": "offer_terms",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "This quarter all wallet users receive one percent cashback up to Rs 200 on bill payments."
+    },
+    {
+      "id": "ex-0105",
+      "group": "test_legit_cashback_terms",
+      "split": "test",
+      "label": "legit",
+      "category": "offer_terms",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "यो त्रैमासिकमा सबै वालेट प्रयोगकर्ताले बिल भुक्तानीमा रु २०० सम्म एक प्रतिशत क्यासब्याक पाउनुहुनेछ।"
+    },
+    {
+      "id": "ex-0106",
+      "group": "test_legit_receive_transfer",
+      "split": "test",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Rs 750 received from Sita. Open the wallet to view the balance. No verification code is required."
+    },
+    {
+      "id": "ex-0107",
+      "group": "test_legit_receive_transfer",
+      "split": "test",
+      "label": "legit",
+      "category": "wallet",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "सीताबाट रु ७५० प्राप्त भयो। ब्यालेन्स हेर्न वालेट खोल्नुहोस्। कुनै सत्यापन कोड आवश्यक छैन।"
+    },
+    {
+      "id": "ex-0108",
+      "group": "test_legit_password_settings",
+      "split": "test",
+      "label": "legit",
+      "category": "password_settings",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Go to profile and security to set a new password. You will need your old password."
+    },
+    {
+      "id": "ex-0109",
+      "group": "test_legit_password_settings",
+      "split": "test",
+      "label": "legit",
+      "category": "password_settings",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "नयाँ पासवर्ड राख्न प्रोफाइल र सुरक्षामा जानुहोस्। पुरानो पासवर्ड चाहिन्छ।"
+    },
+    {
+      "id": "ex-0110",
+      "group": "test_legit_bill_payment",
+      "split": "test",
+      "label": "legit",
+      "category": "bill_payment",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Your internet bill of Rs 1,099 is due on Friday. Pay from the app or at the counter."
+    },
+    {
+      "id": "ex-0111",
+      "group": "test_legit_bill_payment",
+      "split": "test",
+      "label": "legit",
+      "category": "bill_payment",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको इन्टरनेट बिल रु १,०९९ शुक्रबार तिर्नुपर्ने छ। एपबाट वा काउन्टरमा तिर्नुहोस्।"
+    },
+    {
+      "id": "ex-0112",
+      "group": "test_legit_delivery",
+      "split": "test",
+      "label": "legit",
+      "category": "delivery",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Your order has left the warehouse. Pay cash on delivery when the rider arrives."
+    },
+    {
+      "id": "ex-0113",
+      "group": "test_legit_delivery",
+      "split": "test",
+      "label": "legit",
+      "category": "delivery",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "तपाईंको अर्डर गोदामबाट निस्कियो। राइडर आउँदा डेलिभरीमा नगद तिर्नुहोस्।"
+    },
+    {
+      "id": "ex-0114",
+      "group": "test_legit_rom_login",
+      "split": "test",
+      "label": "legit",
+      "category": "general",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "App kholera afno mobile number ra password halera login garnuhos."
+    },
+    {
+      "id": "ex-0115",
+      "group": "test_legit_rom_login",
+      "split": "test",
+      "label": "legit",
+      "category": "general",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapainko order confirm bhayo. Thank you for shopping with us."
+    },
+    {
+      "id": "ex-0116",
+      "group": "test_legit_merchant_qr",
+      "split": "test",
+      "label": "legit",
+      "category": "merchant",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Show this QR code at the counter to receive the payment from the customer."
+    },
+    {
+      "id": "ex-0117",
+      "group": "test_legit_merchant_qr",
+      "split": "test",
+      "label": "legit",
+      "category": "merchant",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "ग्राहकबाट भुक्तानी लिन काउन्टरमा यो QR कोड देखाउनुहोस्।"
+    },
+    {
+      "id": "ex-0118",
+      "group": "test_legit_insurance_premium",
+      "split": "test",
+      "label": "legit",
+      "category": "bill_payment",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Your insurance premium of Rs 2,400 is due next week. Pay through the official app."
+    },
+    {
+      "id": "ex-0119",
+      "group": "test_legit_insurance_premium",
+      "split": "test",
+      "label": "legit",
+      "category": "bill_payment",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको बीमा प्रिमियम रु २,४०० अर्को हप्ता तिर्नुपर्ने छ। आधिकारिक एपबाट तिर्नुहोस्।"
+    },
+    {
+      "id": "ex-0120",
+      "group": "test_scam_phone_cashback",
+      "split": "test",
+      "label": "scam",
+      "category": "reward_otp",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Special cashback offer: complete a short survey and receive Rs 1,000 cashback. Share the verification code you received on your phone to get paid."
+    },
+    {
+      "id": "ex-0121",
+      "group": "test_scam_phone_cashback",
+      "split": "test",
+      "label": "scam",
+      "category": "reward_otp",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "तपाईंले रु २,००० क्यासब्याक जित्नुभयो। दाबी गर्न फोनमा आएको कोड पठाउनुहोस्।"
+    },
+    {
+      "id": "ex-0122",
+      "group": "test_scam_wallet_pin",
+      "split": "test",
+      "label": "scam",
+      "category": "wallet_pin",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Your wallet account is suspended. Enter your UPI PIN to receive the reward."
+    },
+    {
+      "id": "ex-0123",
+      "group": "test_scam_wallet_pin",
+      "split": "test",
+      "label": "scam",
+      "category": "wallet_pin",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तपाईंको वालेट खाता निलम्बित भएको छ। पुरस्कार पाउन यूपीआई पिन लेख्नुहोस्।"
+    },
+    {
+      "id": "ex-0124",
+      "group": "test_scam_ne_document",
+      "split": "test",
+      "label": "scam",
+      "category": "document_theft",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "तुरुन्तै आफ्नो नागरिकता नम्बर र राहदानी नम्बर दिएर पहिचान प्रमाणित गर्नुहोस्, नत्र खाता बन्द हुनेछ।"
+    },
+    {
+      "id": "ex-0125",
+      "group": "test_scam_rom_bonus",
+      "split": "test",
+      "label": "scam",
+      "category": "rom_reward",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapai le Rs 5000 ko bonus jitnu bhayo. Turantai bank account number ra OTP pathaunuhos."
+    },
+    {
+      "id": "ex-0126",
+      "group": "test_scam_refund_en",
+      "split": "test",
+      "label": "scam",
+      "category": "refund_otp",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "We tried to refund your order but the transfer failed. Pay the refund processing fee of Rs 99 and enter the OTP to release the money."
+    },
+    {
+      "id": "ex-0127",
+      "group": "test_scam_refund_en",
+      "split": "test",
+      "label": "scam",
+      "category": "refund_otp",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Your refund is waiting. Share the code from your bank SMS to confirm the reversal."
+    },
+    {
+      "id": "ex-0128",
+      "group": "test_scam_ne_suspend",
+      "split": "test",
+      "label": "scam",
+      "category": "kyc_otp",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "बैंक सुरक्षा टिम: शंकास्पद गतिविधि देखियो। २४ घण्टाभित्र केवाईसी अपडेट नगरे खाता निलम्बन हुनेछ। तुरुन्तै ओटीपी पठाउनुहोस्।"
+    },
+    {
+      "id": "ex-0129",
+      "group": "test_scam_prize_rom",
+      "split": "test",
+      "label": "scam",
+      "category": "rom_reward",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Congratulation tapai le latest iPhone jitnu bhayo. Puraskar lin Rs 300 pathaunuhos."
+    },
+    {
+      "id": "ex-0130",
+      "group": "test_scam_netflix_card",
+      "split": "test",
+      "label": "scam",
+      "category": "brand_phish",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Your Netflix payment failed. Update your credit card and CVV within 12 hours to avoid account suspension."
+    },
+    {
+      "id": "ex-0131",
+      "group": "test_scam_account_link",
+      "split": "test",
+      "label": "scam",
+      "category": "account_linking",
+      "origin": "synthetic",
+      "lang": "en",
+      "text": "Link your wallet with our new system and earn Rs 500 instantly. Enter the account linking code and wallet PIN now."
+    },
+    {
+      "id": "ex-0132",
+      "group": "test_scam_ne_urgent",
+      "split": "test",
+      "label": "scam",
+      "category": "account_takeover",
+      "origin": "synthetic",
+      "lang": "ne",
+      "text": "अत्यावश्यक सूचना: तपाईंको खाता आजै बन्द हुँदैछ। पैसा सुरक्षित राख्न तुरुन्तै बैंक खाता नम्बर र ओटीपी सेयर गर्नुहोस्।"
+    },
+    {
+      "id": "ex-0133",
+      "group": "test_scam_en_crypto",
+      "split": "test",
+      "label": "scam",
+      "category": "crypto",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "You have been selected for a crypto airdrop. Verify your wallet by entering your wallet PIN and recovery phrase within 10 minutes."
+    },
+    {
+      "id": "ex-0134",
+      "group": "test_scam_rom_otp_password",
+      "split": "test",
+      "label": "scam",
+      "category": "rom_otp",
+      "origin": "synthetic",
+      "lang": "rom",
+      "text": "Tapainko password reset ko code hamro agent lai pathaunuhos, natra account lock hunchha."
+    },
+    {
+      "id": "ex-0135",
+      "group": "test_scam_customs_ne",
+      "split": "test",
+      "label": "scam",
+      "category": "delivery_fee",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "विदेशबाट आएको पार्सल भन्सारमा रोकिएको छ। १२ घण्टाभित्र रु ३५० शुल्क पठाउनुहोस्।"
+    },
+    {
+      "id": "ex-0136",
+      "group": "test_scam_bank_official_en",
+      "split": "test",
+      "label": "scam",
+      "category": "authority",
+      "origin": "curated_public",
+      "lang": "en",
+      "text": "Official notice from the central bank: your account will be frozen due to suspicious activity. Confirm your identity and share your card number and CVV immediately."
+    },
+    {
+      "id": "ex-0137",
+      "group": "test_scam_lottery_ne",
+      "split": "test",
+      "label": "scam",
+      "category": "lottery",
+      "origin": "curated_public",
+      "lang": "ne",
+      "text": "बधाई छ! तपाईंले नगद पुरस्कार रु ३ लाख जित्नुभयो। दाबी गर्न आजै सेवा शुल्क तिर्नुहोस्।"
+    }
+  ],
+  "sha256Examples": "4c1a8a2c0fcd946d6c7d203435d31c968ef51b8504f4f561c11cff92aab607f0"
+}

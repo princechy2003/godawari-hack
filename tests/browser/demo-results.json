@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-12-26T15:29:27.908Z",
+  "url": "http://127.0.0.1:8099/demo/index.html",
+  "scenarios": [
+    {
+      "id": "legit-login",
+      "scoreShown": 11,
+      "analysisLength": 1800,
+      "excerpt": "11 /100 Low observed risk Low observed risk (risk score 11/100). 3 indicator(s) contributed. 1 check area(s) did not run. Heuristic risk indicator, not a measured probability. Unkn"
+    },
+    {
+      "id": "cashback-otp",
+      "scoreShown": 100,
+      "analysisLength": 3593,
+      "excerpt": "100 /100 Critical risk Critical risk (risk score 100/100). 8 indicator(s) contributed. 1 check area(s) did not run. Heuristic risk indicator, not a measured probability. Unknown ch"
+    },
+    {
+      "id": "password-reset",
+      "scoreShown": 67,
+      "analysisLength": 3185,
+      "excerpt": "67 /100 High risk High risk (risk score 67/100). 6 indicator(s) contributed. 1 check area(s) did not run. Heuristic risk indicator, not a measured probability. Unknown checks are s"
+    },
+    {
+      "id": "external-payment",
+      "scoreShown": 93,
+      "analysisLength": 3482,
+      "excerpt": "93 /100 Critical risk Critical risk (risk score 93/100). 6 indicator(s) contributed. 1 check area(s) did not run. Heuristic risk indicator, not a measured probability. Unknown chec"
+    },
+    {
+      "id": "nepali-telecom",
+      "scoreShown": 67,
+      "analysisLength": 3426,
+      "excerpt": "67 /100 High risk High risk (risk score 67/100). 6 indicator(s) contributed. 1 check area(s) did not run. Heuristic risk indicator, not a measured probability. Unknown checks are s"
+    }
+  ],
+  "flagship": {
+    "otpQuestion": true,
+    "options": 7,
+    "seriousMismatch": true,
+    "stages": [
+      {
+        "id": "promise",
+        "title": "Stage 1 · The Promise"
+      },
+      {
+        "id": "request",
+        "title": "Stage 2 · The Request"
+      },
+      {
+        "id": "destination",
+        "title": "Stage 3 · The Destination"
+      },
+      {
+        "id": "consequence",
+        "title": "Stage 4 · The Consequence (Potential Outcome)"
+      },
+      {
+        "id": "recovery",
+        "title": "Stage 5 · The Recovery"
+      }
+    ]
+  },
+  "errors": [],
+  "externalRequests": [],
+  "nepaliToggle": {
+    "buttonText": "English",
+    "devanagari": false
+  },
+  "passed": true
+}

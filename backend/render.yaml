@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: shivax-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SAFE_BROWSING_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

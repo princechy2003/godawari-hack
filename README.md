@@ -1,192 +1,124 @@
-# TRUSTLENS v3.1 - Browser Security Extension
+# SHIVAX — Intent Firewall
 
-Real-time, automatic browser security analysis with threat intelligence integration —
-now with SecureBrowse-style always-on protection (no need to open the popup).
+SHIVAX is a privacy-first Manifest V3 browser extension (version 0.1.0).
+It helps users see when a website asks them to authorize something different
+from what they intended to do.
 
-## Architecture
+Example: a page says "Claim your cashback" and asks for the code sent to your phone.
+SHIVAX asks, **"What does your verification message say this code is for?"**
+If the user says "Password reset", SHIVAX shows a serious intent mismatch, explains
+the possible consequence, and recommends cancelling the request.
 
-```
-TRUSTLENS Extension (Manifest V3)
-    |
-    +-- monitors.js (document_start, automatic, every page)
-    |     - Auto on-page warning overlay (Shadow DOM: blocking / banner / ribbon)
-    |     - Clipboard read/write interception
-    |     - Camera / mic / geolocation permission monitoring
-    |     - Dynamic <script> injection monitoring + existing-script audit
-    |     - Download-link monitoring
-    |
-    +-- background.js (service worker)
-    |     - Automatic per-navigation risk scoring (webNavigation.onCommitted)
-    |     - Per-tab badge (scanning / safe / suspicious / high-risk)
-    |     - System notifications on high-risk page loads
-    |     - Dynamic declarativeNetRequest tracker-blocking + HTTP->HTTPS upgrade
-    |
-    +-- Local Heuristic Engine (instant, on-demand from the popup)
-    |     - URL analysis (HTTPS, IP, Punycode, TLD, shorteners)
-    |     - Page analysis (forms, iframes, obfuscated JS, clipboard)
-    |     - Brand impersonation detection
-    |     - Weighted risk scoring (0-100)
-    |
-    +-- Backend API (optional enrichment, used both automatically and on-demand)
-          - Google Safe Browsing v4
-          - PhishTank phishing database
-          - URLhaus malware URLs
-          - SSL certificate analysis
-          - WHOIS domain age lookup
-```
+The extension works immediately after installation. It needs no Node.js, no local
+server and no paid API. An optional backend adds RDAP, TLS, redirect and Safe Browsing
+observations.
 
-## Quick Start
+**Download the extension ZIP:** [download/shivax-intent-firewall-0.1.0.zip](download/shivax-intent-firewall-0.1.0.zip)
 
-### Extension Only (Local Mode)
+## What the extension does
 
-1. Open Chrome -> `chrome://extensions/`
-2. Enable **Developer mode**
-3. Click **Load unpacked**
-4. Select the `TRUSTLENS` folder
-5. Extension works immediately with local heuristic analysis
+- **Intent Firewall**: reads page text, headings, labels, buttons and declared form
+  destinations locally. It compares the page's action with the user's answer.
+- **Before-you-type protection**: detects sensitive fields (OTP, password, card, CVV,
+  wallet PIN, bank, citizenship, passport, personal ID) from metadata only. It stops
+  typing when the page is risky and explains why. It never reads input values.
+- **Submit review**: a second layer at form submission. Cancel prevents the submission.
+  Approvals are single-use and bound to the destination and field set.
+- **Manipulation detector**: nine social-engineering categories in English, Nepali and
+  Romanized Nepali. It highlights the evidence and does not treat one keyword as proof.
+- **Data destination visualizer**: shows the current site, the claimed purpose, the
+  requested information categories and the declared form recipient. It separates
+  declared destinations from verified network requests.
+- **Scam Replay**: five interactive stages: Promise, Request, Destination, Consequence,
+  Recovery. Every consequence is labelled as a possible outcome of a simulation.
+- **One risk score (0–100)**: Low observed risk (0–29), Caution (30–59), High risk
+  (60–79), Critical risk (80–100). Each score explains what contributed, what was
+  checked, what was not checked, and the recommended action. HTTPS alone never proves
+  that a site is legitimate.
+- **Local AI advisory**: a small reproducible logistic-regression model. It is advisory
+  only and adds at most 10 points.
+- **Voice**: uses browser speech voices when available and bundled offline MP3 clips
+  as a fallback. It never opens the microphone and never accepts a voice command as
+  approval.
+- **Popup UI**: five tabs (Overview, Full Analysis, Scam Replay, History, Settings),
+  English and Nepali, keyboard navigation, reduced-motion support and a bundled
+  Devanagari font.
+- **Offline demo**: five fictional scenarios that use the same engine. No hardcoded
+  verdicts, no real brands, no network calls.
 
-### With Backend (Full Mode)
+## Install
 
-1. Set up the backend server:
+1. Download [download/shivax-intent-firewall-0.1.0.zip](download/shivax-intent-firewall-0.1.0.zip) and extract it.
+2. Open `chrome://extensions` in Chrome or another Chromium-based browser.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and select the extracted folder.
+5. Open any `http` or `https` website. SHIVAX scans it automatically and shows a badge.
+
+Detailed steps and the optional backend are in [docs/INSTALL.md](docs/INSTALL.md).
+
+## Offline demo
+
+Start a static server from the repository root, then open the demo page:
+
 ```bash
-cd trustlens-server
-cp .env.example .env
-# Edit .env with your API keys (optional - works without them)
-npm install
-npm start
+python3 -m http.server 8099 --bind 127.0.0.1
+# open http://127.0.0.1:8099/demo/index.html
 ```
 
-2. Load the extension as above
+Select **HimalPay Cashback — Claim Rs 5,000** (flagship), press **Check this page**,
+press **Open Intent Firewall**, select **Password reset**, then press **Scam Replay**.
+All brands and pages are fictional. The demo takes about 45–60 seconds.
 
-3. The extension will automatically detect the server at `localhost:3000`
+## Repository layout
 
-## Backend API Keys (Optional)
+| Path | Contents |
+| --- | --- |
+| `manifest.json`, `background.js`, `content.js`, `interceptor.js`, `api.js` | Extension runtime |
+| `popup.html`, `popup.css`, `popup.js` | Popup UI |
+| `engine/` | Shared local analysis engine (rules, manipulation, authorization, destination, replay, voice, AI, UI) |
+| `engine/model/` | Bundled AI model |
+| `ml/` | Dataset builder, trainer, dataset, metrics, model card |
+| `backend/` | Optional Node.js backend (RDAP, TLS, redirects, Safe Browsing) |
+| `demo/` | Offline demo with five fictional scenarios |
+| `tests/` | Node tests and real Chromium tests (`tests/browser/`) |
+| `docs/` | Installation, architecture, AI, privacy, test reports, limitations, pitch material |
+| `archive/v0/` | Archived Version Zero modules (not loaded) |
+| `scripts/package.sh` | Builds and verifies the extension ZIP |
+| `download/` | Built extension ZIP |
+| `audio/`, `fonts/`, `icons/` | Bundled voice clips, Devanagari font (SIL OFL), icons |
 
-| Service | Purpose | Free Tier |
-|---------|---------|-----------|
-| Google Safe Browsing | Malware/phishing detection | 500 req/sec |
-| PhishTank | Community phishing DB | Unlimited |
-| URLhaus | Malware URL database | Unlimited |
+## Commands
 
-Without API keys, the extension still provides:
-- Full URL analysis
-- Page content analysis
-- Brand impersonation detection
-- Weighted risk scoring
-
-## Features
-
-### Automatic Real-Time Protection (New — runs on every page, no popup needed)
-- Automatic risk scoring on every navigation, with a per-tab toolbar badge
-- Auto-injected on-page warning: full blocking overlay for high risk, banner for
-  suspicious, dismissible ribbon for moderate/no-HTTPS — all in a closed Shadow DOM
-  so the page can't hide or restyle it
-- System (OS-level) notification when a high-risk site loads
-- Reports clipboard, camera, microphone and location calls (a hostile page can bypass this)
-- Reports known test scripts (demo list only)
-- Download-link monitoring
-- Optional tracker blocking and HTTPS upgrade (both off by default)
-- Toggle everything off via Settings -> "Real-Time Auto-Protect"
-
-### Local Analysis (Always Available)
-- HTTPS verification
-- IP address detection
-- Punycode/homograph attack detection
-- Suspicious TLD detection (.xyz, .top, .tk, etc.)
-- URL shortener detection
-- Excessive subdomain detection
-- Hidden iframe detection
-- Obfuscated JavaScript detection
-- Clipboard hijacking detection
-- External form action detection
-- Cryptocurrency miner detection
-- Brand impersonation for 13+ brands
-
-### Backend Enrichment (When Server Running)
-- Google Safe Browsing threat check
-- PhishTank phishing database lookup
-- URLhaus malware URL check
-- SSL certificate validity/issuer/expiry
-- Domain age and registrar info
-- Privacy protection detection
-
-### Risk Scoring
-- 0-100 weighted scoring model
-- 5 risk levels: VERY LOW, LOW, MODERATE, HIGH, CRITICAL
-- Transparent penalty breakdown
-- Positive signal recognition
-
-### UI Features
-- Dark cybersecurity theme
-- Real-time analysis in popup
-- Full analysis breakdown
-- Scan history (local storage)
-- Extension badge (green/yellow/red)
-- High-risk page warning interstitial
-- Settings for backend/alerts toggle
-
-## Files
-
-```
-TRUSTLENS/
-+-- manifest.json         # Extension config (MV3)
-+-- popup.html            # Popup UI
-+-- popup.css             # Dark theme styles
-+-- popup.js              # Popup logic
-+-- background.js         # Service worker (auto-scan, badges, warnings, context menu, DNR rules)
-+-- monitors.js           # Automatic real-time protection (document_start) - clipboard/permission/keylogger/script/redirect monitors + on-page warning overlay
-+-- content.js            # On-demand deep page analysis (forms, iframes, JS detection)
-+-- scanner.js            # URL analysis + weighted scoring
-+-- analyzer.js           # Brand impersonation detection
-+-- config.js             # Configuration (thresholds, brands, TLDs)
-+-- api.js                # Backend API client
-+-- utils.js              # Shared utilities
-+-- warning.html/js       # High-risk page interstitial
-+-- icons/                # Extension icons
-+-- demo/                 # Test scenarios (safe, suspicious, phishing)
-+-- SECUREBROWSE_FEATURES.md  # SecureBrowse (ShieldBrowse) function/workflow breakdown + feature-adoption roadmap
-
-trustlens-server/
-+-- server.js             # Express server
-+-- package.json          # Dependencies
-+-- .env.example          # API key template
-+-- routes/               # Threat intelligence handlers
-|   +-- analyze.js        # Main analysis endpoint
-|   +-- safebrowsing.js   # Google Safe Browsing
-|   +-- phishtank.js      # PhishTank lookup
-|   +-- urlhaus.js        # URLhaus check
-|   +-- ssl.js            # SSL certificate analysis
-|   +-- whois.js          # Domain age lookup
-+-- middleware/           # Rate limiting, validation
-+-- cache/                # In-memory cache
+```bash
+npm install                    # installs Playwright (dev dependency only)
+npm test                       # 49 Node tests: engine, extension, AI, backend
+npm run test:browser           # 20 real Chromium extension tests (needs Chromium)
+npm run train                  # rebuild dataset and train the local AI model
+npm run backend                # start the optional backend on port 3000
+npm run package                # build and verify download/shivax-intent-firewall-0.1.0.zip
 ```
 
-## Configuration
+The extension itself has no npm dependencies. `npm install` is needed only for tests.
 
-Edit `config.js` to customize:
-- Backend API URL
-- Scoring weights
-- Risk level thresholds
-- Suspicious TLDs list
-- Known safe domains
-- Brand impersonation targets
+## Documentation
 
-## Privacy
+- [Install and use](docs/INSTALL.md)
+- [Architecture and workflows](docs/ARCHITECTURE.md)
+- [Local AI model](docs/AI_MODEL.md)
+- [Privacy and data handling](docs/PRIVACY.md)
+- [Automated test results](docs/TEST_RESULTS.md)
+- [Real-browser test report](docs/BROWSER_TEST_REPORT.md)
+- [Known limitations](docs/LIMITATIONS.md)
+- [Audit of Version Zero and changes](docs/AUDIT.md)
+- [Three-minute presentation script](docs/PRESENTATION_SCRIPT.md)
+- [Judges' questions and answers](docs/JUDGES_QA.md)
+- [Revenue model](docs/REVENUE_MODEL.md)
+- [SecureBrowse reference notes](docs/reference/SECUREBROWSE_FEATURES.md)
 
-- Analysis is local by default. Backend enrichment is opt-in and sends full page addresses, including query strings
-- Password breach checks send the first 5 characters of a SHA-1 hash to Have I Been Pwned
-- No passwords, cookies, or personal data collected
-- Scan history stored locally, max 50 entries
-- No tracking or analytics
+## Important notes
 
-## Chrome Web Store
-
-To publish:
-1. Zip the TRUSTLENS folder (excluding trustlens-server/)
-2. Go to Chrome Web Store Developer Dashboard
-3. Pay $5 one-time fee
-4. Upload zip and submit for review
-
-## License
-
-MIT
+- Risk scores are heuristic indicators, not measured probabilities.
+- The AI model is advisory. Its evaluation uses a small reviewed dataset.
+- SHIVAX does not guarantee that a website is safe.
+- History is off by default. It is limited to 50 entries and can be cleared at any time.
+- The bundled font is Noto Sans Devanagari under the SIL Open Font License (see `fonts/OFL.txt`).

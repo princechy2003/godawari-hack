@@ -1,0 +1,275 @@
+{
+  "timestamp": "2026-12-26T15:29:27.144Z",
+  "node": "v24.22.1",
+  "playwright": "1.49.1",
+  "chromium": "131.0.0.0",
+  "extensionVersion": "0.1.0",
+  "browser": "Playwright Chromium, headless, real extension loaded with --load-extension",
+  "tests": [
+    {
+      "name": "extension loads in real Chromium (MV3 service worker, manifest permissions)",
+      "status": "passed",
+      "ms": 4,
+      "detail": {
+        "chromium": "131.0.0.0",
+        "extensionIdPresent": true,
+        "version": "0.1.0",
+        "permissions": [
+          "notifications",
+          "storage",
+          "webNavigation"
+        ],
+        "contentScripts": 17
+      }
+    },
+    {
+      "name": "normal login is not interrupted: page stays usable, no warning, form submits",
+      "status": "passed",
+      "ms": 1722,
+      "detail": {
+        "navigatedTo": "/session",
+        "warningShown": false,
+        "interrupted": false
+      }
+    },
+    {
+      "name": "web page cannot reach extension APIs and content-script globals stay isolated",
+      "status": "passed",
+      "ms": 2,
+      "detail": {
+        "engine": "undefined",
+        "runtime": false,
+        "storage": false
+      }
+    },
+    {
+      "name": "automatic scan shows a blocking warning on a critical page without opening the popup",
+      "status": "passed",
+      "ms": 1549,
+      "detail": {
+        "autoWarning": true,
+        "overlay": "critical",
+        "popupUsed": false
+      }
+    },
+    {
+      "name": "Intent Firewall review: OTP purpose question, 7 options, serious mismatch after selecting Password reset",
+      "status": "passed",
+      "ms": 1807,
+      "detail": {
+        "ribbon": "Risk 90/100 · Critical risk",
+        "options": 7,
+        "mismatchShownBeforePurpose": false,
+        "mismatchShownAfterSelection": true
+      }
+    },
+    {
+      "name": "Scam Replay in the live page: 5 stages (Promise, Request, Destination, Consequence, Recovery) with simulation disclaimer",
+      "status": "passed",
+      "ms": 2780,
+      "detail": {
+        "stages": [
+          "promise",
+          "request",
+          "destination",
+          "consequence",
+          "recovery"
+        ],
+        "titles": [
+          "Stage 1 · The Promise",
+          "Stage 2 · The Request",
+          "Stage 3 · The Destination",
+          "Stage 4 · The Consequence (Potential Outcome)",
+          "Stage 5 · The Recovery"
+        ]
+      }
+    },
+    {
+      "name": "high-risk page: non-blocking banner, before-you-type lock blocks typing, cancel clears and blurs the field",
+      "status": "passed",
+      "ms": 1886,
+      "detail": {
+        "banner": "high",
+        "ribbon": "Risk 67/100 · High risk",
+        "blockedValueLength": 0,
+        "focusedAfterCancel": "(none)"
+      }
+    },
+    {
+      "name": "submit review: cancel prevents submission; approval is single-use; changed destination forces fresh review",
+      "status": "passed",
+      "ms": 4281,
+      "detail": {
+        "submitsAfterCancel": 0,
+        "submitsAfterFirstApprove": 1,
+        "submitsAfterChangedDestinationApprove": 2,
+        "reusedApprovalBlocked": true
+      }
+    },
+    {
+      "name": "history: off by default, opt-in only, allow-listed fields, no typed secrets, capped at 50",
+      "status": "passed",
+      "ms": 1505,
+      "detail": {
+        "defaultOff": true,
+        "entryKeys": [
+          "domain",
+          "intentId",
+          "kind",
+          "level",
+          "score",
+          "timestamp"
+        ],
+        "sampleEntry": {
+          "domain": "offer.cashback-offer.test",
+          "intentId": "claim_cashback",
+          "kind": "replay",
+          "level": "high",
+          "score": 67,
+          "timestamp": 1798298947389
+        },
+        "cappedAt": 50,
+        "secretFound": false
+      }
+    },
+    {
+      "name": "dynamic form: injected form is detected by the bounded observer and focus protection works via delegation",
+      "status": "passed",
+      "ms": 2276,
+      "detail": {
+        "observedLevel": "high",
+        "injectedFormHandled": true
+      }
+    },
+    {
+      "name": "Nepali: on-page warning and OTP dialog render Devanagari; dialog language switch returns to English",
+      "status": "passed",
+      "ms": 9926,
+      "detail": {
+        "warningDevanagari": true,
+        "optionCount": 7
+      }
+    },
+    {
+      "name": "popup opened as an extension tab analyzes the most recent web page into the Overview",
+      "status": "passed",
+      "ms": 1014,
+      "detail": {
+        "domain": "rewards.cashback-offer.test",
+        "score": 90,
+        "level": "Critical risk",
+        "findings": 6,
+        "tabs": [
+          "Overview",
+          "Analysis",
+          "Replay",
+          "History",
+          "Settings"
+        ],
+        "requestCount": 19
+      }
+    },
+    {
+      "name": "popup Full Analysis: URL, backend unknowns, page signals, manipulation, destination flow, score breakdown, AI advisory",
+      "status": "passed",
+      "ms": 283,
+      "detail": {
+        "sectionsVerified": 12,
+        "textLength": 5362
+      }
+    },
+    {
+      "name": "popup Scam Replay tab: 5-step stepper, next, listen (bundled audio), open replay on the live page",
+      "status": "passed",
+      "ms": 2794,
+      "detail": {
+        "stepperSteps": 5,
+        "audio": "/audio/voice-warning-en.mp3",
+        "liveReplayOpened": true
+      }
+    },
+    {
+      "name": "popup History tab: opt-in entries listed (max 50), Clear history empties storage",
+      "status": "passed",
+      "ms": 439,
+      "detail": {
+        "listedEntries": 50,
+        "storageAfterClear": 0
+      }
+    },
+    {
+      "name": "popup Settings + language toggle: Nepali renders, html lang switches, English restores",
+      "status": "passed",
+      "ms": 516,
+      "detail": {
+        "nepaliSettingsHeading": "सेटिङ",
+        "nepaliRiskLabel": "अत्यधिक जोखिम",
+        "bundledFontLoaded": true,
+        "backToEnglish": true
+      }
+    },
+    {
+      "name": "popup voice test: simulated speech failure falls back to the bundled MP3 and plays it",
+      "status": "passed",
+      "ms": 327,
+      "detail": {
+        "clip": "audio/voice-mismatch-en.mp3",
+        "played": true,
+        "webAccessibleStatus": 200,
+        "contentType": "audio/mpeg"
+      }
+    },
+    {
+      "name": "popup keyboard navigation, reduced motion, rescan timing and local engine timing",
+      "status": "passed",
+      "ms": 217,
+      "detail": {
+        "keyboardNav": true,
+        "reducedMotion": {
+          "navTransition": 0.000001,
+          "cardTransition": 0.000001
+        },
+        "rescanRoundTripMs": 35.1,
+        "engine25Runs": {
+          "avgMs": 1.85,
+          "medianMs": 0.9,
+          "p95Ms": 5.3
+        },
+        "aiAvgMs": 0.13
+      }
+    },
+    {
+      "name": "privacy: popup makes no external network request; clear-all removes SHIVAX data",
+      "status": "passed",
+      "ms": 452,
+      "detail": {
+        "externalPopupRequests": 0,
+        "extensionOwnRequests": 21,
+        "storageKeysAfterClearAll": []
+      }
+    },
+    {
+      "name": "network hygiene: test pages and popup requested only the local test hosts and the extension package",
+      "status": "passed",
+      "ms": 2,
+      "detail": {
+        "totalRequests": 37,
+        "httpHosts": [
+          "offer.cashback-offer.test",
+          "rewards.cashback-offer.test",
+          "win.prize-claim.test",
+          "www.northwind.test"
+        ],
+        "extensionRequests": 31,
+        "externalRequests": 0,
+        "storageContainsUrls": false
+      }
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "fatal": false
+  }
+}

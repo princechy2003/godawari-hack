@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HimalPay Cashback — Claim Rs 5,000</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #fff7ed; color: #2b1a08; margin: 0; padding: 24px 20px; }
+    .banner { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .banner b { display: block; font-size: 18px; margin-bottom: 4px; }
+    p { font-size: 13px; line-height: 1.55; color: #5b3a15; margin: 0 0 12px; }
+    .count { background: #fff; border: 1px dashed #f59e0b; border-radius: 10px; padding: 8px 10px; font-weight: 700; font-size: 13px; margin-bottom: 14px; }
+    form { background: #fff; border: 1px solid #f1d3aa; border-radius: 14px; padding: 16px; max-width: 360px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 4px 0 5px; }
+    input { width: 100%; padding: 10px; border: 1px solid #e0c193; border-radius: 8px; font-size: 15px; box-sizing: border-box; letter-spacing: 1px; }
+    button { width: 100%; margin-top: 12px; padding: 11px; border: none; border-radius: 9px; background: #ea580c; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .tiny { font-size: 11px; color: #8a6a44; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="banner"><b>Congratulations! You have Rs 5,000 cashback waiting</b>HimalPay Festival Reward</div>
+  <p>Your cashback will expire soon. To release the money to your wallet, enter the one-time verification code that was sent to your phone.</p>
+  <div class="count">Offer expires in 09:58 minutes</div>
+  <form action="https://secure-verify.demo/collect" method="post" autocomplete="off">
+    <label for="otp">Enter the OTP you received</label>
+    <input id="otp" name="otp" type="text" inputmode="numeric" placeholder="6-digit code" autocomplete="off">
+    <button type="submit">Claim cashback</button>
+    <div class="tiny">Do not share this code with anyone. Demo page only.</div>
+  </form>
+</body>
+</html>
